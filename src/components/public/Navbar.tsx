@@ -12,6 +12,15 @@ interface NavbarProps {
   onOpenMatcher: () => void;
 }
 
+const NAV_LINKS = [
+  { href: "#peta-riset", label: "Peta Riset" },
+  { href: "#layanan", label: "Paket" },
+  { href: "#eksplorasi", label: "Metode" },
+  { href: "#cara-kerja", label: "Alur" },
+  { href: "#prinsip", label: "Etika" },
+  { href: "#faq", label: "FAQ" },
+];
+
 export function Navbar({ brandName, onOpenMatcher }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -23,91 +32,61 @@ export function Navbar({ brandName, onOpenMatcher }: NavbarProps) {
   });
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 18);
+    const onScroll = () => setScrolled(window.scrollY > 12);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
     <header
-      className={`sticky top-0 z-[300] border-b transition-colors duration-200 ${
-        scrolled
-          ? "border-rule bg-paper-3/95 backdrop-blur-md"
-          : "border-rule/70 bg-paper"
+      className={`sticky top-0 z-[300] border-b border-rule transition-colors duration-200 ${
+        scrolled ? "bg-paper-2/95 backdrop-blur-md" : "bg-paper-2"
       }`}
     >
-      <div className="container flex h-18 items-center justify-between gap-4">
+      <div className="container flex h-[72px] items-center justify-between gap-4">
         <Link
           href="/"
           aria-label={`${brandName} beranda`}
-          className="group flex items-center gap-3 whitespace-nowrap"
+          className="group flex items-center gap-2.5 whitespace-nowrap"
         >
           <BrandLogo
             size={36}
             className="transition-transform duration-200 group-hover:scale-105"
           />
-          <span className="font-display text-xl text-ink">{brandName}</span>
+          <span className="font-display text-lg font-extrabold tracking-tight text-ink">
+            {brandName}
+          </span>
         </Link>
 
         <nav
           aria-label="Navigasi utama"
-          className="hidden items-center gap-6 text-sm font-bold text-ink-2 lg:flex"
+          className="hidden items-center gap-6 text-sm font-semibold text-ink-2 lg:flex"
         >
-          <a
-            href="#peta-riset"
-            className="whitespace-nowrap py-2 transition-colors duration-200 hover:text-accent"
-          >
-            Bagan Riset
-          </a>
-          <a
-            href="#layanan"
-            className="whitespace-nowrap py-2 transition-colors duration-200 hover:text-accent"
-          >
-            Paket
-          </a>
-          <a
-            href="#eksplorasi"
-            className="whitespace-nowrap py-2 transition-colors duration-200 hover:text-accent"
-          >
-            Metode
-          </a>
-          <a
-            href="#cara-kerja"
-            className="whitespace-nowrap py-2 transition-colors duration-200 hover:text-accent"
-          >
-            Alur
-          </a>
-          <a
-            href="#prinsip"
-            className="whitespace-nowrap py-2 transition-colors duration-200 hover:text-accent"
-          >
-            Etika
-          </a>
-          <a
-            href="#faq"
-            className="whitespace-nowrap py-2 transition-colors duration-200 hover:text-accent"
-          >
-            FAQ
-          </a>
+          {NAV_LINKS.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="whitespace-nowrap py-2 transition-colors duration-200 hover:text-accent"
+            >
+              {item.label}
+            </a>
+          ))}
         </nav>
 
-        <div className="hidden items-center gap-2.5 md:flex">
+        <div className="hidden items-center gap-3 md:flex">
           <button
             type="button"
             onClick={onOpenMatcher}
-            className="btn-quiet min-h-[44px] px-4 text-sm"
+            className="btn-primary min-h-[42px] px-4 text-sm"
           >
-            Cocokkan Paket
+            Mulai Konsultasi
           </button>
-          <a href="#layanan" className="btn-primary min-h-[44px] px-5 text-sm">
-            Pilih Paket
-          </a>
         </div>
 
         <button
           type="button"
           onClick={() => setMobileOpen((v) => !v)}
-          className="flex h-11 w-11 items-center justify-center rounded-2xl border-2 border-rule bg-paper-2 text-ink transition-colors duration-200 hover:border-accent active:translate-y-px lg:hidden cursor-pointer"
+          className="flex h-11 w-11 items-center justify-center rounded-[14px] border border-rule bg-paper-2 text-ink transition-colors duration-200 hover:border-accent hover:text-accent active:translate-y-px lg:hidden cursor-pointer"
           aria-label="Menu navigasi"
           aria-expanded={mobileOpen}
         >
@@ -115,7 +94,7 @@ export function Navbar({ brandName, onOpenMatcher }: NavbarProps) {
         </button>
       </div>
 
-      {/* Apple-smooth scroll progress line */}
+      {/* Subtle scroll progress bar */}
       <motion.div
         aria-hidden="true"
         style={{ scaleX }}
@@ -126,70 +105,38 @@ export function Navbar({ brandName, onOpenMatcher }: NavbarProps) {
         <motion.div
           initial={{ opacity: 0, y: -6 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ ...APPLE_TRANSITION, duration: 0.24, ease: APPLE_EASE }}
-          className="border-t border-rule bg-paper-3 px-4 py-5 lg:hidden"
+          transition={{ ...APPLE_TRANSITION, duration: 0.22, ease: APPLE_EASE }}
+          className="border-t border-rule bg-paper-2 px-4 py-5 lg:hidden"
         >
-          <div className="grid grid-cols-2 gap-2 text-sm font-bold text-ink">
-            <a
-              href="#peta-riset"
-              onClick={() => setMobileOpen(false)}
-              className="rounded-xl bg-paper-2 px-3 py-2.5 transition-colors duration-200 hover:bg-paper"
-            >
-              Bagan Riset
-            </a>
-            <a
-              href="#layanan"
-              onClick={() => setMobileOpen(false)}
-              className="rounded-xl bg-paper-2 px-3 py-2.5 transition-colors duration-200 hover:bg-paper"
-            >
-              Paket &amp; Tarif
-            </a>
-            <a
-              href="#eksplorasi"
-              onClick={() => setMobileOpen(false)}
-              className="rounded-xl bg-paper-2 px-3 py-2.5 transition-colors duration-200 hover:bg-paper"
-            >
-              Metode Kualitatif
-            </a>
-            <a
-              href="#cara-kerja"
-              onClick={() => setMobileOpen(false)}
-              className="rounded-xl bg-paper-2 px-3 py-2.5 transition-colors duration-200 hover:bg-paper"
-            >
-              Alur Sesi
-            </a>
-            <a
-              href="#prinsip"
-              onClick={() => setMobileOpen(false)}
-              className="rounded-xl bg-paper-2 px-3 py-2.5 transition-colors duration-200 hover:bg-paper"
-            >
-              Etika Akademik
-            </a>
-            <a
-              href="#faq"
-              onClick={() => setMobileOpen(false)}
-              className="rounded-xl bg-paper-2 px-3 py-2.5 transition-colors duration-200 hover:bg-paper"
-            >
-              FAQ
-            </a>
+          <div className="grid grid-cols-2 gap-2 text-sm font-semibold text-ink">
+            {NAV_LINKS.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={() => setMobileOpen(false)}
+                className="rounded-[14px] bg-paper px-3.5 py-2.5 transition-colors duration-200 hover:bg-paper-3 hover:text-accent"
+              >
+                {item.label}
+              </a>
+            ))}
           </div>
-          <div className="mt-3 flex flex-col gap-2 border-t border-rule pt-3">
+          <div className="mt-4 flex flex-col gap-2.5 border-t border-rule pt-4">
             <button
               type="button"
               onClick={() => {
                 setMobileOpen(false);
                 onOpenMatcher();
               }}
-              className="btn-quiet w-full justify-center"
+              className="btn-primary w-full justify-center"
             >
-              Cocokkan Paket
+              Mulai Konsultasi
             </button>
             <a
               href="#layanan"
               onClick={() => setMobileOpen(false)}
-              className="btn-primary w-full justify-center"
+              className="btn-quiet w-full justify-center"
             >
-              Pilih Paket Layanan
+              Lihat Paket Pendampingan
             </a>
           </div>
         </motion.div>

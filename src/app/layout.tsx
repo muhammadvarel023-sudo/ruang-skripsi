@@ -1,26 +1,26 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Gabarito, Manrope } from "next/font/google";
+import { Plus_Jakarta_Sans, Inter } from "next/font/google";
 import "./globals.css";
 
-const gabarito = Gabarito({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-gabarito",
-  weight: ["700", "800"],
+  variable: "--font-jakarta",
+  weight: ["600", "700", "800"],
   display: "swap",
 });
 
-const manrope = Manrope({
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-manrope",
-  weight: ["400", "500", "700"],
+  variable: "--font-inter",
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "TelisikRiset: Pendampingan Skripsi Komunikasi Kualitatif",
+  title: "TelisikRiset: Pendampingan & Brainstorming Skripsi Kualitatif",
   description:
-    "Mentoring 1-on-1 skripsi Ilmu Komunikasi untuk Telkom University FKS dan PTS Bandung, terstruktur dari Bab 1 sampai Bab 3.",
+    "Temukan arah penelitianmu melalui diskusi, brainstorming, dan pendampingan 1-on-1 Ilmu Komunikasi kualitatif dari Bab 1 hingga Bab 3.",
 };
 
 export default function RootLayout({
@@ -31,20 +31,18 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      className={`${gabarito.variable} ${manrope.variable}`}
+      className={`${jakarta.variable} ${inter.variable}`}
     >
       <body className="bg-paper text-ink font-body antialiased">
         <a
           href="#main-content"
-          className="fixed left-4 -top-24 z-[500] rounded-full bg-accent px-4 py-2 text-sm font-bold text-accent-ink transition-transform duration-200 focus:top-4"
+          className="fixed left-4 -top-24 z-[500] rounded-[14px] bg-accent px-4 py-2 text-sm font-bold text-accent-ink transition-transform duration-200 focus:top-4"
         >
           Lewati ke konten utama
         </a>
         {children}
         <Script id="hallmark-slots" strategy="afterInteractive">
-          {`document.documentElement.classList.add('js');
-window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector('[data-slot="' + k + '"]'); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
-document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });`}
+          {`document.documentElement.classList.add('js');`}
         </Script>
       </body>
     </html>

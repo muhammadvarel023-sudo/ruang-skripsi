@@ -13,42 +13,42 @@ const FLOW_NODES = [
   {
     id: "bab-1",
     step: "01",
-    title: "Fenomena & Judul",
+    title: "Bab 1: Fenomena & Judul",
     short: "Bab 1",
     chapterIndex: 0,
-    studentBubble: "Judulku sering dibilang terlalu umum sama dosbing…",
-    mentorBubble: "Kita kerucutkan fenomena komunikasinya lalu siapkan 2 opsi judul tajam.",
-    chips: ["2 Opsi Judul", "Rumusan Masalah", "Mini Outline"],
+    studentBubble: "Judulku sering dibilang terlalu umum sama dosen pembimbing…",
+    mentorBubble: "Kita kerucutkan fenomena komunikasinya dan siapkan 2 opsi judul tajam.",
+    chips: ["2 Opsi Judul Kualitatif", "Rumusan Masalah", "Mini Outline 1 Halaman"],
   },
   {
     id: "bab-2",
     step: "02",
-    title: "Teori & Research Gap",
+    title: "Bab 2: Teori & Research Gap",
     short: "Bab 2",
     chapterIndex: 1,
-    studentBubble: "Sudah ada grand theory, tapi bingung nyari celah risetnya.",
-    mentorBubble: "Kita susun matriks riset terdahulu supaya posisi studimu terlihat jelas.",
-    chips: ["Matriks Riset", "Research Gap", "Bagan Kerangka"],
+    studentBubble: "Sudah ada grand theory, tapi bingung mencari celah penelitiannya.",
+    mentorBubble: "Kita petakan matriks riset terdahulu supaya posisi studimu terlihat jelas.",
+    chips: ["Matriks Riset Terdahulu", "Research Gap", "Bagan Kerangka Konsep"],
   },
   {
     id: "bab-3",
     step: "03",
-    title: "Desain Kualitatif",
+    title: "Bab 3: Desain Kualitatif",
     short: "Bab 3",
     chapterIndex: 2,
-    studentBubble: "Masih ragu pilih studi kasus, fenomenologi, atau semiotika.",
+    studentBubble: "Masih ragu memilih studi kasus, fenomenologi, atau semiotika.",
     mentorBubble: "Kita kunci paradigma, kriteria informan, kisi wawancara, dan triangulasi.",
-    chips: ["Kisi Wawancara", "Unit Analisis", "Triangulasi"],
+    chips: ["Kisi Wawancara", "Unit Analisis", "Strategi Triangulasi"],
   },
   {
     id: "sidang",
     step: "04",
-    title: "Siap Bimbingan",
-    short: "Output Akhir",
+    title: "Output Akhir: Siap Bimbingan",
+    short: "Siap Bimbingan",
     chapterIndex: 0,
-    studentBubble: "Takut blank pas ditanya alasan pilih teori dan metode.",
+    studentBubble: "Takut blank pas ditanya alasan memilih teori dan metode penelitian.",
     mentorBubble: "Diskusi 1-on-1 bikin kamu menguasai logika risetmu sendiri sebelum maju.",
-    chips: ["Paham Logika", "Siap Revisi", "1-on-1 Follow-up"],
+    chips: ["Paham Logika Riset", "Rencana Tindak Lanjut", "Bonus Follow-up FKS"],
   },
 ];
 
@@ -59,20 +59,23 @@ export function ThesisFlowDiagram({ onJumpToChapter }: ThesisFlowDiagramProps) {
   return (
     <section
       id="peta-riset"
-      aria-label="Bagan interaktif peta penyusunan skripsi"
-      className="scroll-mt-20 border-t border-rule bg-paper-3 py-16 sm:py-20"
+      aria-label="Peta jalan penyusunan skripsi interaktif"
+      className="scroll-mt-20 bg-paper-3 py-16 sm:py-24"
     >
       <div className="container">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
-            <h2 className="font-display text-ink">Peta jalan skripsimu.</h2>
-            <p className="mt-2 max-w-[38ch] text-base text-ink-2">
-              Klik tahap yang paling pas dengan kondisimu saat ini.
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-peach)] px-3 py-1 text-xs font-bold text-[var(--color-peach-ink)]">
+              Peta Riset Interaktif
+            </span>
+            <h2 className="mt-3 font-display text-ink">
+              Mulai dari bingung sampai siap bimbingan.
+            </h2>
+            <p className="mt-2 max-w-[46ch] text-base text-ink-2">
+              Pilih tahap yang paling menggambarkan posisimu sekarang untuk melihat arah
+              diskusi dan outputnya.
             </p>
           </div>
-          <span className="small-print rounded-full bg-paper-2 px-4 py-2 text-xs font-bold text-ink">
-            Bagan interaktif Bab 1 sampai Bab 3
-          </span>
         </div>
 
         {/* Connected Interactive Flowchart Nodes */}
@@ -81,7 +84,7 @@ export function ThesisFlowDiagram({ onJumpToChapter }: ThesisFlowDiagramProps) {
             aria-hidden="true"
             viewBox="0 0 1200 40"
             preserveAspectRatio="none"
-            className="pointer-events-none absolute left-0 right-0 top-12 hidden h-10 w-full lg:block"
+            className="pointer-events-none absolute left-0 right-0 top-11 hidden h-10 w-full lg:block"
           >
             <line
               x1="120"
@@ -103,7 +106,7 @@ export function ThesisFlowDiagram({ onJumpToChapter }: ThesisFlowDiagramProps) {
             />
           </svg>
 
-          <div className="relative z-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="relative z-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {FLOW_NODES.map((node, idx) => {
               const isActive = idx === activeIdx;
               const isPassed = idx <= activeIdx;
@@ -114,15 +117,15 @@ export function ThesisFlowDiagram({ onJumpToChapter }: ThesisFlowDiagramProps) {
                   onClick={() => setActiveIdx(idx)}
                   whileTap={{ scale: 0.985 }}
                   transition={APPLE_BUBBLE_SPRING}
-                  className={`group relative flex flex-col justify-between rounded-[24px] p-5 text-left transition-colors duration-200 cursor-pointer ${
+                  className={`flex flex-col justify-between rounded-[20px] border p-5 text-left transition-colors duration-200 cursor-pointer ${
                     isActive
-                      ? "bg-card text-card-ink shadow-[var(--shadow-card)] ring-3 ring-accent"
-                      : "bg-paper-2 text-ink hover:bg-paper"
+                      ? "border-accent bg-paper-2 shadow-[var(--shadow-accent)]"
+                      : "border-rule bg-paper-2/85 hover:border-accent/50 hover:bg-paper-2"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span
-                      className={`num inline-flex h-9 w-9 items-center justify-center rounded-full text-sm font-extrabold transition-colors duration-200 ${
+                      className={`num inline-flex h-9 w-9 items-center justify-center rounded-[12px] text-sm font-extrabold transition-colors duration-200 ${
                         isPassed
                           ? "bg-accent text-accent-ink"
                           : "bg-paper-3 text-ink-2"
@@ -133,7 +136,7 @@ export function ThesisFlowDiagram({ onJumpToChapter }: ThesisFlowDiagramProps) {
                     <span
                       className={`rounded-full px-3 py-1 text-xs font-bold ${
                         isActive
-                          ? "bg-paper text-ink"
+                          ? "bg-[var(--color-peach)] text-[var(--color-peach-ink)]"
                           : "bg-paper-3 text-ink-2"
                       }`}
                     >
@@ -141,19 +144,11 @@ export function ThesisFlowDiagram({ onJumpToChapter }: ThesisFlowDiagramProps) {
                     </span>
                   </div>
 
-                  <div className="mt-5">
-                    <h3
-                      className={`font-display text-xl ${
-                        isActive ? "text-card-ink" : "text-ink"
-                      }`}
-                    >
+                  <div className="mt-4">
+                    <h3 className="font-display text-lg font-bold text-ink">
                       {node.title}
                     </h3>
-                    <p
-                      className={`mt-1.5 text-xs leading-relaxed ${
-                        isActive ? "text-[var(--color-card-muted)]" : "text-ink-2"
-                      }`}
-                    >
+                    <p className="mt-1.5 text-xs leading-relaxed text-ink-2">
                       {node.studentBubble}
                     </p>
                   </div>
@@ -163,56 +158,44 @@ export function ThesisFlowDiagram({ onJumpToChapter }: ThesisFlowDiagramProps) {
           </div>
         </div>
 
-        {/* Interactive Speech-Bubble Dialogue + Output Bubble Chips */}
+        {/* Active Stage Dialogue & Outputs */}
         <AnimatePresence mode="wait">
           <motion.div
             key={current.id}
-            initial={{ opacity: 0, scale: 0.98, y: 8 }}
+            initial={{ opacity: 0, scale: 0.985, y: 8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.985, y: -6 }}
-            transition={{ duration: 0.3, ease: APPLE_EASE }}
-            className="mt-6 grid gap-4 rounded-[28px] bg-paper-2 p-5 sm:p-6 lg:grid-cols-12 lg:items-center"
+            exit={{ opacity: 0, scale: 0.99, y: -6 }}
+            transition={{ duration: 0.28, ease: APPLE_EASE }}
+            className="surface-elevated mt-6 grid gap-6 border border-rule p-6 lg:grid-cols-12 lg:items-center"
           >
-            {/* Student & Mentor Speech Bubbles */}
             <div className="space-y-3 lg:col-span-7">
-              <motion.div
-                initial={{ opacity: 0, x: -8, scale: 0.96 }}
-                animate={{ opacity: 1, x: 0, scale: 1 }}
-                transition={{ ...APPLE_BUBBLE_SPRING, delay: 0.03 }}
-                className="inline-flex max-w-xl items-start gap-2.5 rounded-3xl rounded-bl-md bg-paper-3 px-4 py-3 text-sm text-ink-2"
-              >
+              <div className="inline-flex max-w-xl items-start gap-2.5 rounded-[16px] bg-paper p-3.5 text-sm text-ink-2">
                 <MessageCircleQuestion
                   className="mt-0.5 h-4 w-4 shrink-0 text-accent"
                   aria-hidden="true"
                 />
                 <span>{current.studentBubble}</span>
-              </motion.div>
+              </div>
 
-              <motion.div
-                initial={{ opacity: 0, x: 8, scale: 0.96 }}
-                animate={{ opacity: 1, x: 0, scale: 1 }}
-                transition={{ ...APPLE_BUBBLE_SPRING, delay: 0.09 }}
-                className="flex max-w-xl items-start gap-2.5 rounded-3xl rounded-br-md bg-card px-4 py-3 text-sm font-bold text-card-ink shadow-sm sm:ml-6"
-              >
+              <div className="flex max-w-xl items-start gap-2.5 rounded-[16px] bg-paper-3 p-3.5 text-sm font-semibold text-ink sm:ml-6">
                 <Sparkles
-                  className="mt-0.5 h-4 w-4 shrink-0 text-paper"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-accent"
                   aria-hidden="true"
                 />
                 <span>{current.mentorBubble}</span>
-              </motion.div>
+              </div>
             </div>
 
-            {/* Staggered Pop-in Output Bubbles + Action */}
             <div className="flex flex-col items-start gap-4 lg:col-span-5 lg:items-end">
               <div className="flex flex-wrap gap-2 lg:justify-end">
                 {current.chips.map((chip, cIdx) => (
                   <motion.span
                     key={chip}
-                    initial={{ opacity: 0, scale: 0.9, y: 6 }}
-                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    initial={{ opacity: 0, scale: 0.92 }}
+                    animate={{ opacity: 1, scale: 1 }}
                     transition={{
                       ...APPLE_BUBBLE_SPRING,
-                      delay: 0.1 + cIdx * 0.05,
+                      delay: 0.05 + cIdx * 0.04,
                     }}
                     className="inline-flex items-center gap-1.5 rounded-full bg-paper-3 px-3.5 py-2 text-xs font-bold text-ink"
                   >
@@ -225,9 +208,9 @@ export function ThesisFlowDiagram({ onJumpToChapter }: ThesisFlowDiagramProps) {
               <a
                 href="#layanan"
                 onClick={() => onJumpToChapter(current.chapterIndex)}
-                className="btn-primary shrink-0 text-sm"
+                className="btn-primary text-sm"
               >
-                Lihat Paket {current.short === "Output Akhir" ? "Terkait" : current.short}
+                Petakan Ide Skripsimu
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>

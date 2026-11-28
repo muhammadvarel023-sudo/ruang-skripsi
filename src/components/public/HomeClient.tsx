@@ -5,6 +5,7 @@ import { MotionConfig } from "framer-motion";
 import type { CampusType, CategoryDTO, PackageDTO, SiteSettings } from "@/lib/types";
 import { Navbar } from "./Navbar";
 import { Hero } from "./Hero";
+import { TrustStrip } from "./TrustStrip";
 import { ThesisFlowDiagram } from "./ThesisFlowDiagram";
 import { PackageCatalog } from "./PackageCatalog";
 import { ChapterShowcase } from "./ChapterShowcase";
@@ -32,11 +33,6 @@ export function HomeClient({ categories, settings }: HomeClientProps) {
     pkg: PackageDTO;
     category: CategoryDTO;
   } | null>(null);
-
-  const totalPackages = categories.reduce(
-    (sum, cat) => sum + cat.packages.length,
-    0
-  );
 
   const jumpToChapter = (chapterIndex: number) => {
     const target = categories[chapterIndex];
@@ -71,13 +67,14 @@ export function HomeClient({ categories, settings }: HomeClientProps) {
         <main id="main-content" className="flex-1">
           <Hero
             categories={categories}
-            totalPackages={totalPackages}
             campusType={campusType}
             nonTelkomSurcharge={settings.non_telkom_surcharge}
             onChangeCampusType={setCampusType}
             onOpenMatcher={() => setMatcherOpen(true)}
             onSelectChapterFromHero={jumpToChapter}
           />
+
+          <TrustStrip />
 
           <ThesisFlowDiagram onJumpToChapter={jumpToChapter} />
 

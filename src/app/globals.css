@@ -1,7 +1,7 @@
-/* Hallmark · shape: Bento Grid · genre: playful · theme: Squeeze (by request) · redesign: full
- * hero: Stage · nav: edge-aligned · footer: colophon block · imagery: photographs, library 5, warm · signature: interactive thesis roadmap diagram with live price hero card
- * axes: mid/geometric-sans/warm · posture: drenched · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: none, cut verbose prose into interactive visual boxes and connected thesis diagram */
+/* Hallmark · shape: Bento Grid · genre: modern-minimal · theme: custom (Modern Indigo + Peach) · redesign: full
+ * hero: Stage · nav: edge-aligned · footer: colophon block · imagery: product workspace · signature: interactive idea-to-research workspace and connected roadmap
+ * axes: light/grotesk-sans/cool · posture: full-palette · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: none, unified Indigo + Peach + Cream + Lavender hierarchy with clear contrast and conversion flow */
 @import "tailwindcss";
 @import "./tokens.css";
 @import "./base.css" layer(base);
@@ -17,45 +17,20 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: var(--color-paper-3);
+    background: var(--color-paper);
   }
 
   ::-webkit-scrollbar-thumb {
-    background: var(--color-accent);
+    background: color-mix(in oklab, var(--color-accent) 45%, var(--color-rule));
     border-radius: var(--radius-pill);
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: var(--color-accent-2);
+    background: var(--color-accent);
   }
 }
 
-/* Varied non-boxy organic photo silhouettes */
-.frame-arch {
-  border-radius: 999px 999px 24px 24px;
-}
-
-.frame-leaf {
-  border-radius: 120px 24px 120px 24px;
-}
-
-.frame-pill {
-  border-radius: 999px;
-}
-
-.frame-pebble {
-  border-radius: 24px 120px 24px 120px;
-}
-
-.frame-oval {
-  border-radius: 50%;
-}
-
-.photo-frame {
-  transition: border-radius var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
-}
-
-/* Squeeze tactile button recipes */
+/* Primary Indigo CTA */
 .btn-primary {
   display: inline-flex;
   align-items: center;
@@ -63,12 +38,12 @@
   gap: var(--space-xs);
   min-height: 48px;
   padding: 0 var(--space-lg);
-  border: var(--rule-bar) solid var(--color-accent);
+  border: var(--rule-hair) solid var(--color-accent);
   border-radius: var(--radius-control);
   background: var(--color-accent);
   color: var(--color-accent-ink);
   font-family: var(--font-body);
-  font-size: var(--text-md);
+  font-size: var(--text-sm);
   font-weight: 700;
   line-height: 1.25;
   white-space: nowrap;
@@ -93,6 +68,7 @@
   transform: none;
 }
 
+/* Secondary Outlined Button */
 .btn-quiet {
   display: inline-flex;
   align-items: center;
@@ -100,23 +76,24 @@
   gap: var(--space-xs);
   min-height: 48px;
   padding: 0 var(--space-lg);
-  border: var(--rule-bar) solid var(--color-ink);
+  border: var(--rule-hair) solid var(--color-rule);
   border-radius: var(--radius-control);
-  background: transparent;
+  background: var(--color-paper-2);
   color: var(--color-ink);
   font-family: var(--font-body);
-  font-size: var(--text-md);
+  font-size: var(--text-sm);
   font-weight: 700;
   line-height: 1.25;
   white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
 }
 
 .btn-quiet:hover {
-  background: var(--color-paper-2);
+  background: var(--color-paper-3);
   border-color: var(--color-accent);
+  color: var(--color-accent-2);
 }
 
 .btn-quiet:active {
@@ -129,52 +106,60 @@
   transform: none;
 }
 
-.btn-dark-ink {
+/* Deep Ink Button */
+.btn-ink {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-xs);
   min-height: 48px;
   padding: 0 var(--space-lg);
-  border: var(--rule-bar) solid var(--color-card-ink);
+  border: var(--rule-hair) solid var(--color-ink);
   border-radius: var(--radius-control);
-  background: transparent;
-  color: var(--color-card-ink);
+  background: var(--color-ink);
+  color: var(--color-paper-2);
   font-family: var(--font-body);
-  font-size: var(--text-md);
+  font-size: var(--text-sm);
   font-weight: 700;
   line-height: 1.25;
   white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
 }
 
-.btn-dark-ink:hover {
-  background: var(--color-card-ink);
-  color: var(--color-card);
+.btn-ink:hover {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
 }
 
-.btn-dark-ink:active {
+.btn-ink:active {
   transform: translateY(1px);
 }
 
-/* Warm cream interactive card */
 .surface-card {
-  background: var(--color-card);
-  color: var(--color-card-ink);
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-card);
+}
+
+.surface-elevated {
+  background: var(--color-paper-2);
+  color: var(--color-ink);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-card);
 }
 
-/* Green bento tile */
-.tile-green {
-  background: var(--color-paper-2);
+.surface-lavender {
+  background: var(--color-paper-3);
+  color: var(--color-ink);
   border-radius: var(--radius-card);
-  transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
 }
 
-.tile-green-deep {
-  background: var(--color-paper-3);
+.surface-cream {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  border: var(--rule-hair) solid var(--color-rule);
   border-radius: var(--radius-card);
 }
