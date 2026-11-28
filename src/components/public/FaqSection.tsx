@@ -3,26 +3,19 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown } from "lucide-react";
-import { formatRupiah } from "@/lib/format";
 import { APPLE_EASE } from "@/lib/motion";
 
-export function FaqSection({
-  nonTelkomSurcharge,
-}: {
-  nonTelkomSurcharge: number;
-}) {
+export function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const faqs = [
     {
       q: "Bidang ilmu dan metode penelitian apa saja yang bisa didampingi?",
-      a: "Saat ini TelisikRiset berfokus khusus pada rumpun Ilmu Komunikasi (PR, Marketing Communication, Media, Broadcasting, Komunikasi Digital, dsb.) dan khusus menggunakan metode penelitian Kualitatif (studi kasus, fenomenologi, semiotika, analisis wacana, etnografi/netnografi). Kami tidak menerima penelitian kuantitatif atau olah statistik agar pendampingan tetap tajam.",
+      a: "Fokus utama TelisikRiset adalah konsentrasi Public Relations (PR), namun kami juga sangat terbuka untuk peminatan lain yang masih dalam lingkup Ilmu Komunikasi (Marketing Communication, Media, Komunikasi Digital, Broadcasting, Jurnalistik, dsb.). Untuk metodenya, saat ini kami khusus mendampingi penelitian Kualitatif saja (studi kasus, fenomenologi, semiotika, analisis wacana/framing, etnografi/netnografi, dan deskriptif kualitatif)—tidak menerima penelitian kuantitatif atau olah statistik.",
     },
     {
-      q: "Kampus mana saja yang dilayani dan kenapa ada perbedaan tarif?",
-      a: `Layanan utama kami dirancang khusus untuk mahasiswa Fakultas Komunikasi dan Ilmu Sosial (FKS) Telkom University dengan tarif khusus + bonus 1x pertemuan follow-up. Untuk di luar Tel-U, saat ini kami hanya melayani mahasiswa kampus swasta wilayah Bandung yang jurusannya relevan (UNISBA, UNPAS, UNIKOM, Widyatama, UNPAR, Maranatha, USB YPKP, ARS, UM Bandung, dsb.) dengan penyesuaian tarif +${formatRupiah(
-        nonTelkomSurcharge
-      )} per paket.`,
+      q: "Apakah tarif setiap paket sudah flat tanpa biaya tambahan?",
+      a: "Ya, semua paket menggunakan tarif flat yang sama tanpa biaya tambahan apa pun. Kamu bisa langsung memilih paket yang sesuai dengan kebutuhan progres skripsimu.",
     },
     {
       q: "Apakah TelisikRiset menerima jasa pembuatan skripsi penuh (joki)?",
@@ -57,7 +50,7 @@ export function FaqSection({
               Hal yang sering ditanyakan mahasiswa.
             </h2>
             <p className="mt-3 text-base leading-relaxed text-ink-2">
-              Jawaban jujur seputar cakupan riset, tarif kampus, dan ketentuan sesi
+              Jawaban jujur seputar cakupan riset, tarif flat, dan ketentuan sesi
               pendampingan.
             </p>
           </div>

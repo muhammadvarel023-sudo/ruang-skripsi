@@ -14,9 +14,6 @@ export function SettingsClient({
     initialSettings.admin_telegram
   );
   const [adminLine, setAdminLine] = useState(initialSettings.admin_line);
-  const [nonTelkomSurcharge, setNonTelkomSurcharge] = useState(
-    String(initialSettings.non_telkom_surcharge)
-  );
   const [addonSessionPrice, setAddonSessionPrice] = useState(
     String(initialSettings.addon_session_price)
   );
@@ -70,7 +67,6 @@ export function SettingsClient({
           brand_name: brandName,
           admin_telegram: adminTelegram,
           admin_line: adminLine,
-          non_telkom_surcharge: Number(nonTelkomSurcharge) || 0,
           addon_session_price: Number(addonSessionPrice) || 60000,
           qris_image_url: qrisImageUrl,
           qris_merchant_name: qrisMerchantName,
@@ -123,39 +119,22 @@ export function SettingsClient({
             />
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div className="rounded-xl border border-orange-200 bg-orange-50/70 p-4">
-              <label className="mb-1.5 block text-xs font-bold text-[#C2410C]">
-                Tambahan Biaya Luar Tel-U (Rp)
-              </label>
-              <input
-                type="number"
-                min={0}
-                step={5000}
-                required
-                value={nonTelkomSurcharge}
-                onChange={(e) => setNonTelkomSurcharge(e.target.value)}
-                className="w-full rounded-xl border border-orange-300 bg-white px-3.5 py-2 font-mono text-sm font-bold text-[#090E1A] outline-none focus:border-[#EA580C]"
-              />
-            </div>
-
-            <div className="rounded-xl border border-blue-200 bg-blue-50/70 p-4">
-              <label className="mb-1.5 block text-xs font-bold text-[#1D4ED8]">
-                Tarif Sesi Lanjutan / Add-on (Rp)
-              </label>
-              <input
-                type="number"
-                min={0}
-                step={5000}
-                required
-                value={addonSessionPrice}
-                onChange={(e) => setAddonSessionPrice(e.target.value)}
-                className="w-full rounded-xl border border-blue-300 bg-white px-3.5 py-2 font-mono text-sm font-bold text-[#090E1A] outline-none focus:border-[#2563EB]"
-              />
-              <p className="mt-1 text-[10px] text-slate-600">
-                Tampil otomatis di setiap kartu paket sebagai info sesi tambahan.
-              </p>
-            </div>
+          <div className="rounded-xl border border-blue-200 bg-blue-50/70 p-4">
+            <label className="mb-1.5 block text-xs font-bold text-[#1D4ED8]">
+              Tarif Sesi Lanjutan / Add-on (Rp)
+            </label>
+            <input
+              type="number"
+              min={0}
+              step={5000}
+              required
+              value={addonSessionPrice}
+              onChange={(e) => setAddonSessionPrice(e.target.value)}
+              className="w-full rounded-xl border border-blue-300 bg-white px-3.5 py-2 font-mono text-sm font-bold text-[#090E1A] outline-none focus:border-[#2563EB]"
+            />
+            <p className="mt-1 text-[10px] text-slate-600">
+              Tampil otomatis di setiap kartu paket sebagai info sesi tambahan.
+            </p>
           </div>
         </div>
 
@@ -320,7 +299,6 @@ export function SettingsClient({
               {[
                 "{{orderCode}}",
                 "{{studentName}}",
-                "{{campusName}}",
                 "{{major}}",
                 "{{categoryName}}",
                 "{{packageName}}",

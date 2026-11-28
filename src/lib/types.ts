@@ -1,4 +1,3 @@
-export type CampusType = "TELKOM_FKS" | "NON_TELKOM";
 export type PaymentPlan = "DP_50" | "FULL";
 
 export interface PackageDTO {
@@ -56,7 +55,6 @@ export interface SiteSettings {
   brand_name: string;
   admin_telegram: string;
   admin_line: string;
-  non_telkom_surcharge: number;
   addon_session_price: number;
   qris_image_url: string;
   qris_merchant_name: string;

@@ -21,8 +21,6 @@ export async function POST(request: Request) {
     const body = await request.json();
     const {
       packageId,
-      campusType,
-      campusName,
       paymentPlan,
       studentName,
       major,
@@ -45,13 +43,6 @@ export async function POST(request: Request) {
       );
     }
 
-    const normalizedCampusType =
-      campusType === "NON_TELKOM" ? "NON_TELKOM" : "TELKOM_FKS";
-    const resolvedCampusName =
-      normalizedCampusType === "TELKOM_FKS"
-        ? "Telkom University (FKS)"
-        : String(campusName || "").trim() || "Di Luar Telkom University";
-
     const normalizedPlan = paymentPlan === "DP_50" ? "DP_50" : "FULL";
 
     const [pkg, settings] = await Promise.all([
@@ -69,11 +60,8 @@ export async function POST(request: Request) {
       );
     }
 
-    const basePrice =
+    const finalPrice =
       pkg.discountPrice && pkg.discountPrice > 0 ? pkg.discountPrice : pkg.price;
-    const surcharge =
-      normalizedCampusType === "NON_TELKOM" ? settings.non_telkom_surcharge : 0;
-    const finalPrice = basePrice + surcharge;
     const amountDueNow =
       normalizedPlan === "DP_50" ? Math.ceil(finalPrice / 2) : finalPrice;
 
@@ -93,8 +81,8 @@ export async function POST(request: Request) {
         paymentPlan: normalizedPlan,
         amountDueNow,
         paymentStatus: "UNPAID",
-        campusType: normalizedCampusType,
-        campusName: resolvedCampusName,
+        campusType: "FLAT",
+        campusName: "-",
         studentName: String(studentName).trim(),
         major: String(major).trim(),
         whatsapp: String(whatsapp).trim(),

@@ -32,7 +32,7 @@ export function parseOutputs(raw: string): string[] {
 export interface ContactTemplateVars {
   orderCode: string;
   studentName: string;
-  campusName: string;
+  campusName?: string;
   major: string;
   categoryName: string;
   packageName: string;
@@ -51,10 +51,19 @@ export function buildContactMessage(
   template: string,
   vars: ContactTemplateVars
 ): string {
-  return template
+  const campusValue = vars.campusName?.trim();
+  const baseTemplate =
+    !campusValue || campusValue === "-"
+      ? template
+          .split("\n")
+          .filter((line) => !line.includes("{{campusName}}"))
+          .join("\n")
+      : template;
+
+  return baseTemplate
     .replaceAll("{{orderCode}}", vars.orderCode)
     .replaceAll("{{studentName}}", vars.studentName)
-    .replaceAll("{{campusName}}", vars.campusName)
+    .replaceAll("{{campusName}}", campusValue ?? "")
     .replaceAll("{{major}}", vars.major)
     .replaceAll("{{categoryName}}", vars.categoryName)
     .replaceAll("{{packageName}}", vars.packageName)

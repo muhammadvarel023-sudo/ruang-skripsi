@@ -20,7 +20,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "TelisikRiset: Pendampingan & Brainstorming Skripsi Kualitatif",
   description:
-    "Temukan arah penelitianmu melalui diskusi, brainstorming, dan pendampingan 1-on-1 Ilmu Komunikasi kualitatif dari Bab 1 hingga Bab 3.",
+    "Temukan arah penelitianmu melalui diskusi, brainstorming, dan pendampingan 1-on-1 skripsi kualitatif Ilmu Komunikasi (fokus PR & peminatan komunikasi lainnya) dari Bab 1 hingga Bab 3.",
 };
 
 export default function RootLayout({

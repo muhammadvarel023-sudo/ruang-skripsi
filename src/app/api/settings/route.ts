@@ -23,7 +23,6 @@ export async function PATCH(request: Request) {
       "brand_name",
       "admin_telegram",
       "admin_line",
-      "non_telkom_surcharge",
       "addon_session_price",
       "qris_image_url",
       "qris_merchant_name",

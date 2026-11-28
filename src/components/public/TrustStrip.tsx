@@ -20,7 +20,7 @@ const TRUST_ITEMS = [
   {
     icon: Compass,
     title: "Spesialis Kualitatif",
-    desc: "Terarah untuk rumpun Ilmu Komunikasi.",
+    desc: "Fokus Public Relations & rumpun Ilmu Komunikasi.",
   },
   {
     icon: ShieldCheck,
@@ -29,8 +29,8 @@ const TRUST_ITEMS = [
   },
   {
     icon: ReceiptText,
-    title: "Tarif Transparan",
-    desc: "Rincian biaya dan opsi DP 50% jelas.",
+    title: "Tarif Flat Transparan",
+    desc: "Satu harga per paket & opsi DP 50% jelas.",
   },
 ];
 

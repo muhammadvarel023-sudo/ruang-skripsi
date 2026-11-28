@@ -7,21 +7,16 @@ import {
   Clock,
   Sparkles,
   Compass,
-  GraduationCap,
-  Building2,
 } from "lucide-react";
-import type { CampusType, CategoryDTO, PackageDTO } from "@/lib/types";
+import type { CategoryDTO, PackageDTO } from "@/lib/types";
 import { formatRupiah } from "@/lib/format";
 import { APPLE_BUBBLE_SPRING, APPLE_EASE, APPLE_SPRING } from "@/lib/motion";
 
 interface PackageCatalogProps {
   categories: CategoryDTO[];
   activeCategoryId: string;
-  campusType: CampusType;
-  nonTelkomSurcharge: number;
   addonSessionPrice: number;
   highlightedPackageId: string | null;
-  onChangeCampusType: (type: CampusType) => void;
   onSelectCategory: (id: string) => void;
   onSelectPackage: (pkg: PackageDTO, category: CategoryDTO) => void;
   onOpenMatcher: () => void;
@@ -30,11 +25,8 @@ interface PackageCatalogProps {
 export function PackageCatalog({
   categories,
   activeCategoryId,
-  campusType,
-  nonTelkomSurcharge,
   addonSessionPrice,
   highlightedPackageId,
-  onChangeCampusType,
   onSelectCategory,
   onSelectPackage,
   onOpenMatcher,
@@ -48,8 +40,6 @@ export function PackageCatalog({
   if (!activeCategory) {
     return null;
   }
-
-  const surcharge = campusType === "NON_TELKOM" ? nonTelkomSurcharge : 0;
 
   return (
     <section
@@ -66,8 +56,8 @@ export function PackageCatalog({
               Pilih paket sesuai progres skripsimu.
             </h2>
             <p className="mt-2 max-w-[46ch] text-base text-ink-2">
-              Atur asal kampus untuk melihat tarif berlaku, lalu pilih bab yang sedang
-              kamu kerjakan.
+              Tarif flat langsung pilih paket—tentukan bab kualitatif yang sedang
+              kamu kerjakan saat ini.
             </p>
           </div>
 
@@ -81,63 +71,12 @@ export function PackageCatalog({
           </button>
         </div>
 
-        {/* Tariff Simulator + Chapter Tabs */}
-        <div className="mt-8 grid gap-4 lg:grid-cols-12">
-          <div className="surface-cream flex flex-col justify-between gap-3 p-4 lg:col-span-5 sm:flex-row sm:items-center">
-            <span className="text-sm font-bold text-ink">Asal Kampus:</span>
-            <div
-              role="group"
-              aria-label="Pilih kategori kampus"
-              className="flex gap-1.5 rounded-[14px] bg-paper-3 p-1"
-            >
-              <button
-                type="button"
-                onClick={() => onChangeCampusType("TELKOM_FKS")}
-                aria-pressed={campusType === "TELKOM_FKS"}
-                className={`relative flex items-center gap-1.5 rounded-[10px] px-3 py-2 text-xs font-bold transition-colors duration-200 cursor-pointer ${campusType === "TELKOM_FKS"
-                  ? "text-accent-ink"
-                  : "text-ink-2 hover:text-ink"
-                  }`}
-              >
-                {campusType === "TELKOM_FKS" && (
-                  <motion.span
-                    layoutId="campusTogglePill"
-                    transition={APPLE_SPRING}
-                    className="absolute inset-0 rounded-[10px] bg-accent"
-                  />
-                )}
-                <GraduationCap className="relative z-10 h-3.5 w-3.5" aria-hidden="true" />
-                <span className="relative z-10 whitespace-nowrap">Tel-U FKS</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => onChangeCampusType("NON_TELKOM")}
-                aria-pressed={campusType === "NON_TELKOM"}
-                className={`relative flex items-center gap-1.5 rounded-[10px] px-3 py-2 text-xs font-bold transition-colors duration-200 cursor-pointer ${campusType === "NON_TELKOM"
-                  ? "text-accent-ink"
-                  : "text-ink-2 hover:text-ink"
-                  }`}
-              >
-                {campusType === "NON_TELKOM" && (
-                  <motion.span
-                    layoutId="campusTogglePill"
-                    transition={APPLE_SPRING}
-                    className="absolute inset-0 rounded-[10px] bg-accent"
-                  />
-                )}
-                <Building2 className="relative z-10 h-3.5 w-3.5" aria-hidden="true" />
-                <span className="relative z-10 whitespace-nowrap">
-                  PTS Bandung (+{formatRupiah(nonTelkomSurcharge)})
-                </span>
-              </button>
-            </div>
-          </div>
-
+        {/* Chapter Tabs */}
+        <div className="mt-8">
           <div
             role="tablist"
             aria-label="Pilih bab pendampingan"
-            className="grid grid-cols-3 gap-1.5 rounded-[20px] border border-rule bg-paper-3 p-1.5 lg:col-span-7"
+            className="grid grid-cols-3 gap-1.5 rounded-[20px] border border-rule bg-paper-3 p-1.5"
           >
             {categories.map((cat) => {
               const isActive = cat.id === activeCategory.id;
@@ -214,9 +153,7 @@ export function PackageCatalog({
               {activeCategory.packages.map((pkg, idx) => {
                 const hasDiscount =
                   pkg.discountPrice !== null && pkg.discountPrice < pkg.price;
-                const basePrice = hasDiscount ? pkg.discountPrice! : pkg.price;
-                const finalPrice = basePrice + surcharge;
-                const originalWithSurcharge = pkg.price + surcharge;
+                const finalPrice = hasDiscount ? pkg.discountPrice! : pkg.price;
                 const dpPrice = Math.ceil(finalPrice / 2);
                 const isHighlighted = highlightedPackageId === pkg.id;
                 const isFeatured = pkg.isFeatured || isHighlighted;
@@ -295,9 +232,7 @@ export function PackageCatalog({
                     <div className="mt-6 border-t border-rule pt-5">
                       <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
                         <span className="text-accent">
-                          {campusType === "TELKOM_FKS"
-                            ? "Bonus 1x sesi follow-up (FKS)"
-                            : `PTS Bandung (+${formatRupiah(addonSessionPrice)}/sesi)`}
+                          Tarif flat • Add-on +{formatRupiah(addonSessionPrice)}/sesi
                         </span>
                         {pkg.durationLabel && (
                           <span className="inline-flex items-center gap-1 text-muted">
@@ -309,18 +244,12 @@ export function PackageCatalog({
 
                       <div className="mt-3 flex items-baseline justify-between gap-2">
                         <div className="flex items-baseline gap-2">
-                          <motion.span
-                            key={`${pkg.id}-${campusType}`}
-                            initial={{ opacity: 0, y: 4 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.22, ease: APPLE_EASE }}
-                            className="num font-display text-3xl font-extrabold text-ink"
-                          >
+                          <span className="num font-display text-3xl font-extrabold text-ink">
                             {formatRupiah(finalPrice)}
-                          </motion.span>
+                          </span>
                           {hasDiscount && (
                             <span className="num text-sm text-muted line-through">
-                              {formatRupiah(originalWithSurcharge)}
+                              {formatRupiah(pkg.price)}
                             </span>
                           )}
                         </div>

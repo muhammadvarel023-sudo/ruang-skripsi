@@ -48,7 +48,7 @@ const FLOW_NODES = [
     chapterIndex: 0,
     studentBubble: "Takut blank pas ditanya alasan memilih teori dan metode penelitian.",
     mentorBubble: "Diskusi 1-on-1 bikin kamu menguasai logika risetmu sendiri sebelum maju.",
-    chips: ["Paham Logika Riset", "Rencana Tindak Lanjut", "Bonus Follow-up FKS"],
+    chips: ["Paham Logika Riset", "Rencana Tindak Lanjut", "Bonus 1x Follow-up"],
   },
 ];
 

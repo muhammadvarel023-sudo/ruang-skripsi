@@ -13,14 +13,11 @@ import {
   Copy,
   Check,
   ExternalLink,
-  GraduationCap,
-  Building2,
   QrCode,
   Landmark,
   Wallet,
 } from "lucide-react";
 import type {
-  CampusType,
   CategoryDTO,
   OrderDTO,
   PackageDTO,
@@ -38,23 +35,9 @@ import { APPLE_EASE, APPLE_SPRING } from "@/lib/motion";
 
 interface OrderDrawerProps {
   selected: { pkg: PackageDTO; category: CategoryDTO } | null;
-  initialCampusType: CampusType;
   settings: SiteSettings;
   onClose: () => void;
 }
-
-const BANDUNG_PRIVATE_CAMPUSES = [
-  "Universitas Islam Bandung (UNISBA)",
-  "Universitas Pasundan (UNPAS)",
-  "Universitas Komputer Indonesia (UNIKOM)",
-  "Universitas Widyatama (UTama)",
-  "Universitas Katolik Parahyangan (UNPAR)",
-  "Universitas Kristen Maranatha",
-  "Universitas Sangga Buana (USB YPKP)",
-  "Universitas ARS Bandung",
-  "Universitas Muhammadiyah Bandung (UM Bandung)",
-  "Universitas Bale Bandung (UNIBBA)",
-];
 
 const QUALITATIVE_APPROACHES = [
   "Studi Kasus",
@@ -68,13 +51,10 @@ const QUALITATIVE_APPROACHES = [
 
 export function OrderDrawer({
   selected,
-  initialCampusType,
   settings,
   onClose,
 }: OrderDrawerProps) {
-  const [campusType, setCampusType] = useState<CampusType>(initialCampusType);
   const [paymentPlan, setPaymentPlan] = useState<PaymentPlan>("DP_50");
-  const [campusName, setCampusName] = useState(BANDUNG_PRIVATE_CAMPUSES[0]);
   const [studentName, setStudentName] = useState("");
   const [major, setMajor] = useState("");
   const [contactHandle, setContactHandle] = useState("");
@@ -90,7 +70,6 @@ export function OrderDrawer({
 
   useEffect(() => {
     if (selected) {
-      setCampusType(initialCampusType);
       setPaymentPlan("DP_50");
       setAgreedTerms(false);
       setError(null);
@@ -98,27 +77,19 @@ export function OrderDrawer({
       setCopiedKey(null);
       setPayMethodTab(settings.qris_image_url ? "QRIS" : "TRANSFER");
     }
-  }, [selected, initialCampusType, settings.qris_image_url]);
+  }, [selected, settings.qris_image_url]);
 
-  const basePrice = selected
+  const totalPrice = selected
     ? selected.pkg.discountPrice && selected.pkg.discountPrice < selected.pkg.price
       ? selected.pkg.discountPrice
       : selected.pkg.price
     : 0;
-  const surcharge =
-    campusType === "NON_TELKOM" ? settings.non_telkom_surcharge : 0;
-  const totalPrice = basePrice + surcharge;
   const dueNow =
     paymentPlan === "DP_50" ? Math.ceil(totalPrice / 2) : totalPrice;
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!selected) return;
-
-    if (campusType === "NON_TELKOM" && !campusName.trim()) {
-      setError("Mohon tulis nama universitas asalmu.");
-      return;
-    }
 
     setError(null);
     setSubmitting(true);
@@ -128,11 +99,6 @@ export function OrderDrawer({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           packageId: selected.pkg.id,
-          campusType,
-          campusName:
-            campusType === "TELKOM_FKS"
-              ? "Telkom University (FKS)"
-              : campusName.trim(),
           paymentPlan,
           studentName,
           major,
@@ -260,77 +226,12 @@ export function OrderDrawer({
                           <span className="num font-display text-xl font-extrabold text-ink">
                             {formatRupiah(totalPrice)}
                           </span>
-                          {campusType === "NON_TELKOM" && (
-                            <p className="num text-xs font-semibold text-accent">
-                              Dasar {formatRupiah(basePrice)} + {formatRupiah(surcharge)}
-                            </p>
-                          )}
+                          <p className="text-xs font-semibold text-accent">
+                            Tarif flat
+                          </p>
                         </div>
                       </div>
                     </div>
-
-                    {/* Campus selector */}
-                    <div>
-                      <span className="mb-1.5 block text-xs font-bold text-ink">
-                        Asal Kampus <span className="text-error">*</span>
-                      </span>
-                      <div className="grid grid-cols-2 gap-2">
-                        <button
-                          type="button"
-                          onClick={() => setCampusType("TELKOM_FKS")}
-                          className={`flex min-h-[44px] items-center justify-center gap-1.5 rounded-[14px] border px-3 py-2 text-xs font-bold transition-colors duration-200 active:translate-y-px cursor-pointer ${
-                            campusType === "TELKOM_FKS"
-                              ? "border-accent bg-accent text-accent-ink"
-                              : "border-rule bg-paper-2 text-ink-2 hover:border-accent"
-                          }`}
-                        >
-                          <GraduationCap className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                          <span className="whitespace-nowrap">Telkom Univ (FKS)</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setCampusType("NON_TELKOM")}
-                          className={`flex min-h-[44px] items-center justify-center gap-1.5 rounded-[14px] border px-3 py-2 text-xs font-bold transition-colors duration-200 active:translate-y-px cursor-pointer ${
-                            campusType === "NON_TELKOM"
-                              ? "border-accent bg-accent text-accent-ink"
-                              : "border-rule bg-paper-2 text-ink-2 hover:border-accent"
-                          }`}
-                        >
-                          <Building2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                          <span className="whitespace-nowrap">
-                            PTS Bandung (+{formatRupiah(settings.non_telkom_surcharge)})
-                          </span>
-                        </button>
-                      </div>
-                    </div>
-
-                    {campusType === "NON_TELKOM" && (
-                      <div>
-                        <label
-                          htmlFor="order-campus-name"
-                          className="mb-1.5 block text-xs font-bold text-ink"
-                        >
-                          Kampus Swasta Bandung <span className="text-error">*</span>
-                        </label>
-                        <select
-                          id="order-campus-name"
-                          required
-                          value={campusName}
-                          onChange={(e) => setCampusName(e.target.value)}
-                          className="min-h-[46px] w-full rounded-[14px] border border-rule bg-paper-2 px-3.5 text-sm text-ink focus-visible:outline-2 focus-visible:outline-accent"
-                        >
-                          {BANDUNG_PRIVATE_CAMPUSES.map((campus) => (
-                            <option key={campus} value={campus}>
-                              {campus}
-                            </option>
-                          ))}
-                        </select>
-                        <p className="mt-1 text-xs text-muted">
-                          Saat ini layanan di luar Telkom University tersedia untuk PTS
-                          wilayah Bandung jurusan relevan (Komunikasi/Sosial).
-                        </p>
-                      </div>
-                    )}
 
                     {/* Payment Plan Selector */}
                     <div>
@@ -423,7 +324,7 @@ export function OrderDrawer({
                           required
                           value={major}
                           onChange={(e) => setMajor(e.target.value)}
-                          placeholder="Cth: Ilmu Komunikasi / PR"
+                          placeholder="Cth: Public Relations / Ilmu Komunikasi"
                           className="min-h-[46px] w-full rounded-[14px] border border-rule bg-paper-2 px-3.5 text-sm text-ink placeholder:text-muted focus-visible:outline-2 focus-visible:outline-accent"
                         />
                       </div>

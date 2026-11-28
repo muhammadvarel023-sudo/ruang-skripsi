@@ -20,7 +20,8 @@ export function Footer({ brandName }: FooterProps) {
             </div>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-paper-2/75">
               Platform pendampingan, brainstorming, dan konsultasi metodologi penelitian
-              skripsi Ilmu Komunikasi kualitatif secara 1-on-1.
+              skripsi kualitatif Ilmu Komunikasi (fokus PR &amp; peminatan komunikasi lainnya)
+              secara 1-on-1.
             </p>
           </div>
 

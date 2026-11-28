@@ -11,15 +11,12 @@ import {
   Lightbulb,
   Sparkles,
 } from "lucide-react";
-import type { CampusType, CategoryDTO } from "@/lib/types";
+import type { CategoryDTO } from "@/lib/types";
 import { formatRupiah } from "@/lib/format";
 import { APPLE_BUBBLE_SPRING, APPLE_EASE, APPLE_SPRING } from "@/lib/motion";
 
 interface HeroProps {
   categories: CategoryDTO[];
-  campusType: CampusType;
-  nonTelkomSurcharge: number;
-  onChangeCampusType: (type: CampusType) => void;
   onOpenMatcher: () => void;
   onSelectChapterFromHero: (chapterIndex: number) => void;
 }
@@ -56,23 +53,19 @@ const WORKSPACE_STEPS = [
 
 export function Hero({
   categories,
-  campusType,
-  nonTelkomSurcharge,
-  onChangeCampusType,
   onOpenMatcher,
   onSelectChapterFromHero,
 }: HeroProps) {
   const [stepIdx, setStepIdx] = useState(0);
   const currentStep = WORKSPACE_STEPS[stepIdx];
   const currentCat = categories[currentStep.chapterIndex] ?? categories[0];
-  const surcharge = campusType === "NON_TELKOM" ? nonTelkomSurcharge : 0;
 
   const lowestPrice = currentCat?.packages.length
     ? Math.min(
         ...currentCat.packages.map((p) =>
-          (p.discountPrice && p.discountPrice < p.price
+          p.discountPrice && p.discountPrice < p.price
             ? p.discountPrice
-            : p.price) + surcharge
+            : p.price
         )
       )
     : 0;
@@ -90,7 +83,7 @@ export function Hero({
           >
             <div className="inline-flex items-center gap-2 rounded-full bg-[var(--color-peach-soft)] px-3.5 py-1.5 text-xs font-bold text-ink">
               <span className="h-2 w-2 rounded-full bg-[var(--color-peach)]" aria-hidden="true" />
-              <span>Mentoring 1-on-1 Ilmu Komunikasi Kualitatif</span>
+              <span>Mentoring 1-on-1 Ilmu Komunikasi Kualitatif (Fokus PR &amp; Sekitarnya)</span>
             </div>
 
             <h1 className="mt-5 font-display text-ink">
@@ -98,8 +91,9 @@ export function Hero({
             </h1>
 
             <p className="lead mt-5 text-ink-2">
-              Temukan arah penelitianmu melalui diskusi, brainstorming, dan pendampingan
-              1-on-1 yang membantumu memahami risetmu sendiri.
+              Temukan arah penelitian kualitatifmu melalui diskusi, brainstorming, dan
+              pendampingan 1-on-1—dirancang khusus untuk jurusan Public Relations serta
+              terbuka untuk seluruh peminatan Ilmu Komunikasi.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
@@ -230,34 +224,13 @@ export function Hero({
                 </motion.div>
               </AnimatePresence>
 
-              {/* Quick Campus & Price Strip inside Workspace */}
+              {/* Quick Price Strip inside Workspace */}
               <div className="mt-4 flex flex-col justify-between gap-3 border-t border-rule pt-4 sm:flex-row sm:items-center">
                 <div>
-                  <div className="flex items-center gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() => onChangeCampusType("TELKOM_FKS")}
-                      className={`rounded-lg px-2.5 py-1 text-xs font-bold transition-colors duration-200 cursor-pointer ${
-                        campusType === "TELKOM_FKS"
-                          ? "bg-ink text-paper-2"
-                          : "bg-paper-3 text-ink-2 hover:text-ink"
-                      }`}
-                    >
-                      Tel-U FKS
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => onChangeCampusType("NON_TELKOM")}
-                      className={`rounded-lg px-2.5 py-1 text-xs font-bold transition-colors duration-200 cursor-pointer ${
-                        campusType === "NON_TELKOM"
-                          ? "bg-ink text-paper-2"
-                          : "bg-paper-3 text-ink-2 hover:text-ink"
-                      }`}
-                    >
-                      PTS Bandung
-                    </button>
-                  </div>
-                  <p className="mt-1.5 text-xs text-muted">
+                  <p className="text-xs font-semibold text-muted">
+                    Tarif flat per paket • Khusus kualitatif
+                  </p>
+                  <p className="mt-0.5 text-xs text-muted">
                     Mulai dari{" "}
                     <strong className="num font-display text-base text-ink">
                       {formatRupiah(lowestPrice)}

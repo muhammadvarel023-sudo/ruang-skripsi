@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { MotionConfig } from "framer-motion";
-import type { CampusType, CategoryDTO, PackageDTO, SiteSettings } from "@/lib/types";
+import type { CategoryDTO, PackageDTO, SiteSettings } from "@/lib/types";
 import { Navbar } from "./Navbar";
 import { Hero } from "./Hero";
 import { TrustStrip } from "./TrustStrip";
@@ -24,7 +24,6 @@ export function HomeClient({ categories, settings }: HomeClientProps) {
   const [activeCategoryId, setActiveCategoryId] = useState<string>(
     categories[0]?.id ?? ""
   );
-  const [campusType, setCampusType] = useState<CampusType>("TELKOM_FKS");
   const [highlightedPackageId, setHighlightedPackageId] = useState<string | null>(
     null
   );
@@ -67,9 +66,6 @@ export function HomeClient({ categories, settings }: HomeClientProps) {
         <main id="main-content" className="flex-1">
           <Hero
             categories={categories}
-            campusType={campusType}
-            nonTelkomSurcharge={settings.non_telkom_surcharge}
-            onChangeCampusType={setCampusType}
             onOpenMatcher={() => setMatcherOpen(true)}
             onSelectChapterFromHero={jumpToChapter}
           />
@@ -81,11 +77,8 @@ export function HomeClient({ categories, settings }: HomeClientProps) {
           <PackageCatalog
             categories={categories}
             activeCategoryId={activeCategoryId}
-            campusType={campusType}
-            nonTelkomSurcharge={settings.non_telkom_surcharge}
             addonSessionPrice={settings.addon_session_price}
             highlightedPackageId={highlightedPackageId}
-            onChangeCampusType={setCampusType}
             onSelectCategory={(id) => {
               setActiveCategoryId(id);
               setHighlightedPackageId(null);
@@ -97,7 +90,7 @@ export function HomeClient({ categories, settings }: HomeClientProps) {
           <ChapterShowcase onJumpToChapter={jumpToChapter} />
 
           <HowItWorks />
-          <FaqSection nonTelkomSurcharge={settings.non_telkom_surcharge} />
+          <FaqSection />
         </main>
 
         <Footer brandName={settings.brand_name} />
@@ -111,7 +104,6 @@ export function HomeClient({ categories, settings }: HomeClientProps) {
 
         <OrderDrawer
           selected={selectedOrder}
-          initialCampusType={campusType}
           settings={settings}
           onClose={() => setSelectedOrder(null)}
         />

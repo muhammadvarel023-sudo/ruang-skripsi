@@ -112,8 +112,7 @@ export function OrdersClient({ initialOrders }: { initialOrders: OrderDTO[] }) {
       "Tanggal",
       "Kode Pesanan",
       "Nama Mahasiswa",
-      "Asal Kampus",
-      "Prodi",
+      "Prodi / Konsentrasi",
       "Telegram/LINE",
       "Kategori",
       "Paket",
@@ -136,7 +135,6 @@ export function OrdersClient({ initialOrders }: { initialOrders: OrderDTO[] }) {
       new Date(o.createdAt).toLocaleString("id-ID"),
       o.orderCode,
       o.studentName,
-      o.campusName,
       o.major,
       o.whatsapp,
       o.categoryNameSnapshot,
@@ -252,22 +250,9 @@ export function OrdersClient({ initialOrders }: { initialOrders: OrderDTO[] }) {
                         <p className="font-medium text-[#0F172A]">
                           {order.studentName}
                         </p>
-                        <div className="mt-0.5 flex flex-wrap items-center gap-1.5">
-                          <span
-                            className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${
-                              order.campusType === "TELKOM_FKS"
-                                ? "bg-blue-100 text-[#1D4ED8]"
-                                : "bg-orange-100 text-[#C2410C]"
-                            }`}
-                          >
-                            {order.campusType === "TELKOM_FKS"
-                              ? "Tel-U FKS"
-                              : "Luar Tel-U"}
-                          </span>
-                          <span className="text-xs text-slate-500">
-                            {order.major}
-                          </span>
-                        </div>
+                        <p className="mt-0.5 text-xs text-slate-500">
+                          {order.major}
+                        </p>
                       </td>
                       <td className="px-5 py-3.5">
                         <p className="font-medium text-[#0F172A]">
@@ -442,13 +427,7 @@ export function OrdersClient({ initialOrders }: { initialOrders: OrderDTO[] }) {
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-500">Asal Kampus</span>
-                    <span className="font-semibold text-[#2563EB]">
-                      {activeOrder.campusName}
-                    </span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-slate-500">Prodi</span>
+                    <span className="text-slate-500">Prodi / Konsentrasi</span>
                     <span className="font-medium text-[#0F172A]">
                       {activeOrder.major}
                     </span>

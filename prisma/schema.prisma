@@ -52,8 +52,8 @@ model Order {
   paymentPlan          String   @default("DP_50") // DP_50 | FULL
   amountDueNow         Int      @default(0)
   paymentStatus        String   @default("UNPAID") // UNPAID | DP_PAID | PAID
-  campusType           String   @default("TELKOM_FKS") // TELKOM_FKS | NON_TELKOM
-  campusName           String   @default("Telkom University (FKS)")
+  campusType           String   @default("FLAT")
+  campusName           String   @default("-")
   studentName          String
   major                String
   whatsapp             String
