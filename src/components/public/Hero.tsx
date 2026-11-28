@@ -32,12 +32,12 @@ export function Hero({
 
   const lowestPrice = currentCat?.packages.length
     ? Math.min(
-        ...currentCat.packages.map((p) =>
-          (p.discountPrice && p.discountPrice < p.price
-            ? p.discountPrice
-            : p.price) + surcharge
-        )
+      ...currentCat.packages.map((p) =>
+        (p.discountPrice && p.discountPrice < p.price
+          ? p.discountPrice
+          : p.price) + surcharge
       )
+    )
     : 0;
 
   return (
@@ -76,28 +76,38 @@ export function Hero({
               </button>
             </div>
 
-            {/* Compact visual stat bento chips */}
+            {/* Compact interactive stat bento chips */}
             <div className="mt-8 grid max-w-md grid-cols-3 gap-3">
-              <div className="tile-green p-4">
+              <a
+                href="#layanan"
+                className="tile-green block p-4 transition-transform duration-200 hover:-translate-y-0.5 hover:bg-paper-2/90"
+              >
                 <p className="num font-display text-2xl text-accent">
                   {totalPackages}
                 </p>
                 <p className="mt-0.5 text-xs font-bold text-ink-2">
                   Paket modular
                 </p>
-              </div>
-              <div className="tile-green p-4">
+              </a>
+              <a
+                href="#layanan"
+                onClick={() => onChangeCampusType("TELKOM_FKS")}
+                className="tile-green block p-4 transition-transform duration-200 hover:-translate-y-0.5 hover:bg-paper-2/90"
+              >
                 <p className="font-display text-2xl text-ink">FKS</p>
                 <p className="mt-0.5 text-xs font-bold text-ink-2">
                   Tarif khusus
                 </p>
-              </div>
-              <div className="tile-green p-4">
+              </a>
+              <a
+                href="#prinsip"
+                className="tile-green block p-4 transition-transform duration-200 hover:-translate-y-0.5 hover:bg-paper-2/90"
+              >
                 <p className="num font-display text-2xl text-accent">1-on-1</p>
                 <p className="mt-0.5 text-xs font-bold text-ink-2">
                   Bukan joki
                 </p>
-              </div>
+              </a>
             </div>
           </motion.div>
 
@@ -124,11 +134,10 @@ export function Hero({
                       <button
                         type="button"
                         onClick={() => onChangeCampusType("TELKOM_FKS")}
-                        className={`relative rounded-xl px-2.5 py-2 text-xs font-bold transition-colors duration-200 cursor-pointer ${
-                          campusType === "TELKOM_FKS"
-                            ? "text-ink"
-                            : "text-[var(--color-card-muted)] hover:text-card-ink"
-                        }`}
+                        className={`relative rounded-xl px-2.5 py-2 text-xs font-bold transition-colors duration-200 cursor-pointer ${campusType === "TELKOM_FKS"
+                          ? "text-ink"
+                          : "text-[var(--color-card-muted)] hover:text-card-ink"
+                          }`}
                       >
                         {campusType === "TELKOM_FKS" && (
                           <motion.span
@@ -144,11 +153,10 @@ export function Hero({
                       <button
                         type="button"
                         onClick={() => onChangeCampusType("NON_TELKOM")}
-                        className={`relative rounded-xl px-2.5 py-2 text-xs font-bold transition-colors duration-200 cursor-pointer ${
-                          campusType === "NON_TELKOM"
-                            ? "text-accent-ink"
-                            : "text-[var(--color-card-muted)] hover:text-card-ink"
-                        }`}
+                        className={`relative rounded-xl px-2.5 py-2 text-xs font-bold transition-colors duration-200 cursor-pointer ${campusType === "NON_TELKOM"
+                          ? "text-accent-ink"
+                          : "text-[var(--color-card-muted)] hover:text-card-ink"
+                          }`}
                       >
                         {campusType === "NON_TELKOM" && (
                           <motion.span
@@ -177,11 +185,10 @@ export function Hero({
                             key={cat.id}
                             type="button"
                             onClick={() => setPeekIndex(idx)}
-                            className={`rounded-xl border px-2 py-2 text-xs font-bold transition-colors duration-200 cursor-pointer ${
-                              active
-                                ? "border-paper bg-paper text-ink"
-                                : "border-[var(--color-card-rule)] bg-white/70 text-card-ink hover:border-paper"
-                            }`}
+                            className={`rounded-xl border px-2 py-2 text-xs font-bold transition-colors duration-200 cursor-pointer ${active
+                              ? "border-paper bg-paper text-ink"
+                              : "border-[var(--color-card-rule)] bg-white/70 text-card-ink hover:border-paper"
+                              }`}
                           >
                             {cat.shortLabel}
                           </button>

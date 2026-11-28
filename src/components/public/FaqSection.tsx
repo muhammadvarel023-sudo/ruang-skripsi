@@ -93,13 +93,13 @@ export function FaqSection({
                 <AnimatePresence initial={false}>
                   {isOpen && (
                     <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
+                      initial={{ height: 0, opacity: 0, scale: 0.98 }}
+                      animate={{ height: "auto", opacity: 1, scale: 1 }}
+                      exit={{ height: 0, opacity: 0, scale: 0.98 }}
                       transition={{ duration: 0.28, ease: APPLE_EASE }}
-                      className="overflow-hidden"
+                      className="overflow-hidden origin-top"
                     >
-                      <p className="mt-3 max-w-[44ch] text-sm leading-relaxed text-[var(--color-card-muted)]">
+                      <p className="mt-3 max-w-[44ch] rounded-2xl bg-paper/10 p-3.5 text-sm leading-relaxed text-card-ink">
                         {item.a}
                       </p>
                     </motion.div>

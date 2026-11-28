@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { APPLE_EASE, APPLE_SPRING } from "@/lib/motion";
+import { APPLE_BUBBLE_SPRING, APPLE_EASE, APPLE_SPRING } from "@/lib/motion";
 
 interface ChapterShowcaseProps {
   onJumpToChapter: (chapterIndex: number) => void;
@@ -143,10 +143,10 @@ export function ChapterShowcase({ onJumpToChapter }: ChapterShowcaseProps) {
               Enam pendekatan yang kami kuasai.
             </h2>
             <p className="mt-2 max-w-[38ch] text-base text-ink-2">
-              Pilih tradisi risetmu untuk melihat ringkasan data dan outputnya.
+              Klik pill metode risetmu untuk melihat data dan outputnya.
             </p>
 
-            {/* 6 interactive bento pill tabs */}
+            {/* 6 interactive bubble pill tabs */}
             <div
               role="tablist"
               aria-label="Pilihan pendekatan kualitatif"
@@ -155,13 +155,15 @@ export function ChapterShowcase({ onJumpToChapter }: ChapterShowcaseProps) {
               {METHODS.map((item, idx) => {
                 const active = idx === activeIndex;
                 return (
-                  <button
+                  <motion.button
                     key={item.id}
                     type="button"
                     role="tab"
                     aria-selected={active}
                     onClick={() => setActiveIndex(idx)}
-                    className={`relative rounded-2xl px-4 py-2.5 text-sm font-bold transition-colors duration-200 cursor-pointer ${
+                    whileTap={{ scale: 0.96 }}
+                    transition={APPLE_BUBBLE_SPRING}
+                    className={`relative rounded-full px-4 py-2.5 text-sm font-bold transition-colors duration-200 cursor-pointer ${
                       active
                         ? "text-accent-ink"
                         : "bg-paper-2 text-ink hover:bg-paper"
@@ -171,45 +173,48 @@ export function ChapterShowcase({ onJumpToChapter }: ChapterShowcaseProps) {
                       <motion.span
                         layoutId="methodPill"
                         transition={APPLE_SPRING}
-                        className="absolute inset-0 rounded-2xl bg-accent"
+                        className="absolute inset-0 rounded-full bg-accent"
                       />
                     )}
                     <span className="relative z-10 whitespace-nowrap">
                       {item.label}
                     </span>
-                  </button>
+                  </motion.button>
                 );
               })}
             </div>
 
-            {/* 3-Box Compact Matrix (short scannable cards) */}
+            {/* 3-Box Staggered Bubble Matrix */}
             <AnimatePresence mode="wait">
               <motion.div
                 key={current.id}
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.28, ease: APPLE_EASE }}
+                transition={{ duration: 0.24, ease: APPLE_EASE }}
                 className="mt-6 grid gap-3 sm:grid-cols-3"
               >
-                <div className="tile-green p-4">
-                  <p className="text-xs font-bold text-accent">Fokus Utama</p>
-                  <p className="mt-1.5 text-sm leading-relaxed text-ink">
-                    {current.focus}
-                  </p>
-                </div>
-                <div className="tile-green p-4">
-                  <p className="text-xs font-bold text-accent">Sumber Data</p>
-                  <p className="mt-1.5 text-sm leading-relaxed text-ink">
-                    {current.data}
-                  </p>
-                </div>
-                <div className="tile-green p-4">
-                  <p className="text-xs font-bold text-accent">Output Sesi</p>
-                  <p className="mt-1.5 text-sm leading-relaxed text-ink">
-                    {current.output}
-                  </p>
-                </div>
+                {[
+                  { label: "Fokus Utama", body: current.focus },
+                  { label: "Sumber Data", body: current.data },
+                  { label: "Output Sesi", body: current.output },
+                ].map((box, bIdx) => (
+                  <motion.div
+                    key={box.label}
+                    initial={{ opacity: 0, scale: 0.95, y: 8 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    transition={{
+                      ...APPLE_BUBBLE_SPRING,
+                      delay: bIdx * 0.055,
+                    }}
+                    className="tile-green p-4"
+                  >
+                    <p className="text-xs font-bold text-accent">{box.label}</p>
+                    <p className="mt-1.5 text-sm leading-relaxed text-ink">
+                      {box.body}
+                    </p>
+                  </motion.div>
+                ))}
               </motion.div>
             </AnimatePresence>
 
@@ -230,10 +235,10 @@ export function ChapterShowcase({ onJumpToChapter }: ChapterShowcaseProps) {
             <AnimatePresence mode="wait">
               <motion.div
                 key={current.id}
-                initial={{ opacity: 0, scale: 0.96, y: 8 }}
+                initial={{ opacity: 0, scale: 0.95, y: 8 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.98, y: -6 }}
-                transition={{ duration: 0.4, ease: APPLE_EASE }}
+                exit={{ opacity: 0, scale: 0.97, y: -6 }}
+                transition={{ duration: 0.38, ease: APPLE_EASE }}
                 className="mx-auto max-w-[440px]"
               >
                 <figure

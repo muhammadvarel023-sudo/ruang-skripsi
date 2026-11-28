@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Check, ArrowRight, Clock, Sparkles, Compass, GraduationCap, Building2 } from "lucide-react";
 import type { CampusType, CategoryDTO, PackageDTO } from "@/lib/types";
 import { formatRupiah } from "@/lib/format";
-import { APPLE_EASE, APPLE_SPRING } from "@/lib/motion";
+import { APPLE_BUBBLE_SPRING, APPLE_EASE, APPLE_SPRING } from "@/lib/motion";
 
 interface PackageCatalogProps {
   categories: CategoryDTO[];
@@ -179,10 +179,10 @@ export function PackageCatalog({
         <AnimatePresence mode="wait">
           <motion.div
             key={activeCategory.id}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.32, ease: APPLE_EASE }}
+            initial={{ opacity: 0, scale: 0.985, y: 10 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.99, y: -6 }}
+            transition={{ duration: 0.3, ease: APPLE_EASE }}
             className="mt-8"
           >
             <div
@@ -206,14 +206,13 @@ export function PackageCatalog({
                     key={pkg.id}
                     initial={false}
                     animate={{ y: 0 }}
-                    whileHover={{ y: -3 }}
-                    transition={{ duration: 0.26, ease: APPLE_EASE }}
+                    transition={{ ...APPLE_BUBBLE_SPRING, delay: idx * 0.04 }}
                     className={`flex flex-col justify-between p-7 transition-colors duration-200 ${
                       isHighlighted
                         ? "surface-card ring-4 ring-accent"
                         : isCreamCard
                           ? "surface-card"
-                          : "tile-green hover:bg-paper-2/90"
+                          : "tile-green"
                     }`}
                   >
                     <div>

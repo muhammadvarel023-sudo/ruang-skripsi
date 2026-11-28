@@ -157,18 +157,18 @@ export function OrderDrawer({
 
   const formattedMessage = createdOrder
     ? buildContactMessage(settings.wa_template, {
-        orderCode: createdOrder.orderCode,
-        studentName: createdOrder.studentName,
-        campusName: createdOrder.campusName,
-        major: createdOrder.major,
-        categoryName: createdOrder.categoryNameSnapshot,
-        packageName: createdOrder.packageNameSnapshot,
-        price: createdOrder.priceSnapshot,
-        paymentPlan: createdOrder.paymentPlan,
-        amountDueNow: createdOrder.amountDueNow,
-        researchType: createdOrder.researchType,
-        topicOrTitle: createdOrder.topicOrTitle,
-      })
+      orderCode: createdOrder.orderCode,
+      studentName: createdOrder.studentName,
+      campusName: createdOrder.campusName,
+      major: createdOrder.major,
+      categoryName: createdOrder.categoryNameSnapshot,
+      packageName: createdOrder.packageNameSnapshot,
+      price: createdOrder.priceSnapshot,
+      paymentPlan: createdOrder.paymentPlan,
+      amountDueNow: createdOrder.amountDueNow,
+      researchType: createdOrder.researchType,
+      topicOrTitle: createdOrder.topicOrTitle,
+    })
     : "";
 
   const telegramUrl =
@@ -278,11 +278,10 @@ export function OrderDrawer({
                         <button
                           type="button"
                           onClick={() => setCampusType("TELKOM_FKS")}
-                          className={`flex min-h-[44px] items-center justify-center gap-1.5 rounded-2xl border-2 px-3 py-2 text-xs font-bold transition-colors duration-200 active:translate-y-px cursor-pointer ${
-                            campusType === "TELKOM_FKS"
-                              ? "border-paper bg-paper text-ink"
-                              : "border-[var(--color-card-rule)] bg-white text-card-ink hover:border-paper"
-                          }`}
+                          className={`flex min-h-[44px] items-center justify-center gap-1.5 rounded-2xl border-2 px-3 py-2 text-xs font-bold transition-colors duration-200 active:translate-y-px cursor-pointer ${campusType === "TELKOM_FKS"
+                            ? "border-paper bg-paper text-ink"
+                            : "border-[var(--color-card-rule)] bg-white text-card-ink hover:border-paper"
+                            }`}
                         >
                           <GraduationCap className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                           <span className="whitespace-nowrap">Telkom Univ (FKS)</span>
@@ -290,11 +289,10 @@ export function OrderDrawer({
                         <button
                           type="button"
                           onClick={() => setCampusType("NON_TELKOM")}
-                          className={`flex min-h-[44px] items-center justify-center gap-1.5 rounded-2xl border-2 px-3 py-2 text-xs font-bold transition-colors duration-200 active:translate-y-px cursor-pointer ${
-                            campusType === "NON_TELKOM"
-                              ? "border-accent bg-accent text-accent-ink"
-                              : "border-[var(--color-card-rule)] bg-white text-card-ink hover:border-paper"
-                          }`}
+                          className={`flex min-h-[44px] items-center justify-center gap-1.5 rounded-2xl border-2 px-3 py-2 text-xs font-bold transition-colors duration-200 active:translate-y-px cursor-pointer ${campusType === "NON_TELKOM"
+                            ? "border-accent bg-accent text-accent-ink"
+                            : "border-[var(--color-card-rule)] bg-white text-card-ink hover:border-paper"
+                            }`}
                         >
                           <Building2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                           <span className="whitespace-nowrap">
@@ -337,11 +335,10 @@ export function OrderDrawer({
                         <button
                           type="button"
                           onClick={() => setPaymentPlan("DP_50")}
-                          className={`whitespace-nowrap rounded-2xl border-2 p-3 text-left transition-colors duration-200 active:translate-y-px cursor-pointer ${
-                            paymentPlan === "DP_50"
-                              ? "border-paper bg-paper text-ink"
-                              : "border-[var(--color-card-rule)] bg-white text-card-ink hover:border-paper/60"
-                          }`}
+                          className={`whitespace-nowrap rounded-2xl border-2 p-3 text-left transition-colors duration-200 active:translate-y-px cursor-pointer ${paymentPlan === "DP_50"
+                            ? "border-paper bg-paper text-ink"
+                            : "border-[var(--color-card-rule)] bg-white text-card-ink hover:border-paper/60"
+                            }`}
                         >
                           <span className="flex items-center justify-between">
                             <span className="text-xs font-bold">DP 50% Dulu</span>
@@ -358,11 +355,10 @@ export function OrderDrawer({
                         <button
                           type="button"
                           onClick={() => setPaymentPlan("FULL")}
-                          className={`whitespace-nowrap rounded-2xl border-2 p-3 text-left transition-colors duration-200 active:translate-y-px cursor-pointer ${
-                            paymentPlan === "FULL"
-                              ? "border-paper bg-paper text-ink"
-                              : "border-[var(--color-card-rule)] bg-white text-card-ink hover:border-paper/60"
-                          }`}
+                          className={`whitespace-nowrap rounded-2xl border-2 p-3 text-left transition-colors duration-200 active:translate-y-px cursor-pointer ${paymentPlan === "FULL"
+                            ? "border-paper bg-paper text-ink"
+                            : "border-[var(--color-card-rule)] bg-white text-card-ink hover:border-paper/60"
+                            }`}
                         >
                           <span className="flex items-center justify-between">
                             <span className="text-xs font-bold">Bayar Lunas</span>
@@ -597,11 +593,10 @@ export function OrderDrawer({
                         <button
                           type="button"
                           onClick={() => setPayMethodTab("QRIS")}
-                          className={`flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg text-xs font-bold transition-colors duration-200 cursor-pointer ${
-                            payMethodTab === "QRIS"
-                              ? "bg-paper text-ink"
-                              : "text-[var(--color-card-muted)] hover:text-card-ink"
-                          }`}
+                          className={`flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg text-xs font-bold transition-colors duration-200 cursor-pointer ${payMethodTab === "QRIS"
+                            ? "bg-paper text-ink"
+                            : "text-[var(--color-card-muted)] hover:text-card-ink"
+                            }`}
                         >
                           <QrCode className="h-3.5 w-3.5" aria-hidden="true" />
                           QRIS
@@ -609,11 +604,10 @@ export function OrderDrawer({
                         <button
                           type="button"
                           onClick={() => setPayMethodTab("TRANSFER")}
-                          className={`flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg text-xs font-bold transition-colors duration-200 cursor-pointer ${
-                            payMethodTab === "TRANSFER"
-                              ? "bg-paper text-ink"
-                              : "text-[var(--color-card-muted)] hover:text-card-ink"
-                          }`}
+                          className={`flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg text-xs font-bold transition-colors duration-200 cursor-pointer ${payMethodTab === "TRANSFER"
+                            ? "bg-paper text-ink"
+                            : "text-[var(--color-card-muted)] hover:text-card-ink"
+                            }`}
                         >
                           <Landmark className="h-3.5 w-3.5" aria-hidden="true" />
                           Transfer / E-Wallet
