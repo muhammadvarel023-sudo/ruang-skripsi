@@ -228,7 +228,7 @@ export function Hero({
               <div className="mt-4 flex flex-col justify-between gap-3 border-t border-rule pt-4 sm:flex-row sm:items-center">
                 <div>
                   <p className="text-xs font-semibold text-muted">
-                    Tarif flat per paket • Khusus kualitatif
+                    Tarif flat seluruh kampus Bandung • Khusus kualitatif
                   </p>
                   <p className="mt-0.5 text-xs text-muted">
                     Mulai dari{" "}

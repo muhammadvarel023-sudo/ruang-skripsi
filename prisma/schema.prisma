@@ -52,8 +52,8 @@ model Order {
   paymentPlan          String   @default("DP_50") // DP_50 | FULL
   amountDueNow         Int      @default(0)
   paymentStatus        String   @default("UNPAID") // UNPAID | DP_PAID | PAID
-  campusType           String   @default("FLAT")
-  campusName           String   @default("-")
+  campusType           String   @default("BANDUNG_FLAT")
+  campusName           String   @default("Universitas Telkom")
   studentName          String
   major                String
   whatsapp             String

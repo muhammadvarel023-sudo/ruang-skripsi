@@ -21,6 +21,7 @@ export async function POST(request: Request) {
     const body = await request.json();
     const {
       packageId,
+      campusName,
       paymentPlan,
       studentName,
       major,
@@ -71,6 +72,9 @@ export async function POST(request: Request) {
       orderCode = generateOrderCode();
     }
 
+    const resolvedCampusName =
+      String(campusName || "").trim() || "Universitas Telkom";
+
     const order = await prisma.order.create({
       data: {
         orderCode,
@@ -81,8 +85,8 @@ export async function POST(request: Request) {
         paymentPlan: normalizedPlan,
         amountDueNow,
         paymentStatus: "UNPAID",
-        campusType: "FLAT",
-        campusName: "-",
+        campusType: "BANDUNG_FLAT",
+        campusName: resolvedCampusName,
         studentName: String(studentName).trim(),
         major: String(major).trim(),
         whatsapp: String(whatsapp).trim(),

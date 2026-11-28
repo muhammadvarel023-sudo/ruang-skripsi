@@ -112,6 +112,7 @@ export function OrdersClient({ initialOrders }: { initialOrders: OrderDTO[] }) {
       "Tanggal",
       "Kode Pesanan",
       "Nama Mahasiswa",
+      "Asal Kampus",
       "Prodi / Konsentrasi",
       "Telegram/LINE",
       "Kategori",
@@ -135,6 +136,7 @@ export function OrdersClient({ initialOrders }: { initialOrders: OrderDTO[] }) {
       new Date(o.createdAt).toLocaleString("id-ID"),
       o.orderCode,
       o.studentName,
+      o.campusName,
       o.major,
       o.whatsapp,
       o.categoryNameSnapshot,
@@ -251,7 +253,7 @@ export function OrdersClient({ initialOrders }: { initialOrders: OrderDTO[] }) {
                           {order.studentName}
                         </p>
                         <p className="mt-0.5 text-xs text-slate-500">
-                          {order.major}
+                          {order.campusName} &bull; {order.major}
                         </p>
                       </td>
                       <td className="px-5 py-3.5">
@@ -424,6 +426,12 @@ export function OrdersClient({ initialOrders }: { initialOrders: OrderDTO[] }) {
                     <span className="text-slate-500">Nama</span>
                     <span className="font-semibold text-[#0F172A]">
                       {activeOrder.studentName}
+                    </span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-slate-500">Asal Kampus</span>
+                    <span className="font-semibold text-[#2563EB]">
+                      {activeOrder.campusName}
                     </span>
                   </div>
                   <div className="flex justify-between">

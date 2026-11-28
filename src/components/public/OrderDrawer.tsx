@@ -39,6 +39,25 @@ interface OrderDrawerProps {
   onClose: () => void;
 }
 
+const BANDUNG_CAMPUSES = [
+  "Universitas Telkom",
+  "Universitas Padjadjaran (UNPAD)",
+  "Universitas Pendidikan Indonesia (UPI)",
+  "Institut Teknologi Bandung (ITB)",
+  "UIN Sunan Gunung Djati Bandung",
+  "Universitas Islam Bandung (UNISBA)",
+  "Universitas Pasundan (UNPAS)",
+  "Universitas Komputer Indonesia (UNIKOM)",
+  "Universitas Widyatama (UTama)",
+  "Universitas Katolik Parahyangan (UNPAR)",
+  "Universitas Kristen Maranatha",
+  "Universitas Sangga Buana (USB YPKP)",
+  "Universitas ARS Bandung",
+  "Universitas Muhammadiyah Bandung (UM Bandung)",
+  "Universitas Bale Bandung (UNIBBA)",
+  "Kampus Lainnya di Bandung",
+];
+
 const QUALITATIVE_APPROACHES = [
   "Studi Kasus",
   "Fenomenologi",
@@ -55,6 +74,7 @@ export function OrderDrawer({
   onClose,
 }: OrderDrawerProps) {
   const [paymentPlan, setPaymentPlan] = useState<PaymentPlan>("DP_50");
+  const [campusName, setCampusName] = useState(BANDUNG_CAMPUSES[0]);
   const [studentName, setStudentName] = useState("");
   const [major, setMajor] = useState("");
   const [contactHandle, setContactHandle] = useState("");
@@ -99,6 +119,7 @@ export function OrderDrawer({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           packageId: selected.pkg.id,
+          campusName,
           paymentPlan,
           studentName,
           major,
@@ -227,10 +248,36 @@ export function OrderDrawer({
                             {formatRupiah(totalPrice)}
                           </span>
                           <p className="text-xs font-semibold text-accent">
-                            Tarif flat
+                            Tarif flat Bandung
                           </p>
                         </div>
                       </div>
+                    </div>
+
+                    {/* Unified Bandung Campus Selector */}
+                    <div>
+                      <label
+                        htmlFor="order-campus-name"
+                        className="mb-1.5 block text-xs font-bold text-ink"
+                      >
+                        Asal Kampus (Bandung) <span className="text-error">*</span>
+                      </label>
+                      <select
+                        id="order-campus-name"
+                        required
+                        value={campusName}
+                        onChange={(e) => setCampusName(e.target.value)}
+                        className="min-h-[46px] w-full rounded-[14px] border border-rule bg-paper-2 px-3.5 text-sm text-ink focus-visible:outline-2 focus-visible:outline-accent"
+                      >
+                        {BANDUNG_CAMPUSES.map((campus) => (
+                          <option key={campus} value={campus}>
+                            {campus}
+                          </option>
+                        ))}
+                      </select>
+                      <p className="mt-1 text-xs text-muted">
+                        Tarif flat berlaku sama untuk seluruh kampus wilayah Bandung.
+                      </p>
                     </div>
 
                     {/* Payment Plan Selector */}

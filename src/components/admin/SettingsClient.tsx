@@ -299,6 +299,7 @@ export function SettingsClient({
               {[
                 "{{orderCode}}",
                 "{{studentName}}",
+                "{{campusName}}",
                 "{{major}}",
                 "{{categoryName}}",
                 "{{packageName}}",

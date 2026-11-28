@@ -184,6 +184,10 @@ export default async function OrderSummaryPage({
                 <dd className="font-bold text-ink">{order.studentName}</dd>
               </div>
               <div className="flex justify-between gap-4 py-2.5">
+                <dt className="text-muted">Asal Kampus</dt>
+                <dd className="font-bold text-accent">{order.campusName}</dd>
+              </div>
+              <div className="flex justify-between gap-4 py-2.5">
                 <dt className="text-muted">Prodi / Konsentrasi</dt>
                 <dd className="font-medium text-ink">{order.major}</dd>
               </div>

@@ -56,8 +56,8 @@ export function PackageCatalog({
               Pilih paket sesuai progres skripsimu.
             </h2>
             <p className="mt-2 max-w-[46ch] text-base text-ink-2">
-              Tarif flat langsung pilih paket—tentukan bab kualitatif yang sedang
-              kamu kerjakan saat ini.
+              Tarif flat untuk seluruh kampus di Bandung—langsung pilih bab kualitatif
+              yang sedang kamu kerjakan.
             </p>
           </div>
 

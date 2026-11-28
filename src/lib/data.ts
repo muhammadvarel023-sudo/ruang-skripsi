@@ -61,6 +61,6 @@ export async function getSiteSettings(): Promise<SiteSettings> {
     google_sheet_webhook_url: map.google_sheet_webhook_url || "",
     wa_template:
       map.wa_template ||
-      "Halo Admin TelisikRiset, saya ingin konfirmasi & kirim bukti pembayaran:\nKode: {{orderCode}}\nNama: {{studentName}}\nProdi/Konsentrasi: {{major}}\nPaket: {{packageName}}\nSkema Bayar: {{paymentPlan}} ({{amountDueNow}})",
+      "Halo Admin TelisikRiset, saya ingin konfirmasi & kirim bukti pembayaran:\nKode: {{orderCode}}\nNama: {{studentName}}\nAsal Kampus: {{campusName}}\nProdi/Konsentrasi: {{major}}\nPaket: {{packageName}}\nSkema Bayar: {{paymentPlan}} ({{amountDueNow}})",
   };
 }

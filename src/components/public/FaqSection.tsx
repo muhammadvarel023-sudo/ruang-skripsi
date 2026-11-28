@@ -14,8 +14,8 @@ export function FaqSection() {
       a: "Fokus utama TelisikRiset adalah konsentrasi Public Relations (PR), namun kami juga sangat terbuka untuk peminatan lain yang masih dalam lingkup Ilmu Komunikasi (Marketing Communication, Media, Komunikasi Digital, Broadcasting, Jurnalistik, dsb.). Untuk metodenya, saat ini kami khusus mendampingi penelitian Kualitatif saja (studi kasus, fenomenologi, semiotika, analisis wacana/framing, etnografi/netnografi, dan deskriptif kualitatif)—tidak menerima penelitian kuantitatif atau olah statistik.",
     },
     {
-      q: "Apakah tarif setiap paket sudah flat tanpa biaya tambahan?",
-      a: "Ya, semua paket menggunakan tarif flat yang sama tanpa biaya tambahan apa pun. Kamu bisa langsung memilih paket yang sesuai dengan kebutuhan progres skripsimu.",
+      q: "Kampus mana saja yang dilayani dan apakah tarifnya berbeda?",
+      a: "Tidak ada perbedaan tarif. Semua paket menggunakan tarif flat yang sama untuk seluruh kampus di wilayah Bandung—termasuk Universitas Telkom, UNPAD, UPI, UNISBA, UNPAS, UNIKOM, Widyatama, UNPAR, Maranatha, dan kampus Bandung lainnya—tanpa biaya tambahan apa pun.",
     },
     {
       q: "Apakah TelisikRiset menerima jasa pembuatan skripsi penuh (joki)?",
