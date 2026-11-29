@@ -15,39 +15,38 @@
   --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 
-  /* Editorial Research Studio Palette (WCAG AAA high-contrast ink & botanical pine) */
-  --color-error: oklch(52% 0.19 25);
-  --color-success: oklch(46% 0.13 162);
-  --color-paper: oklch(97.8% 0.005 155);
-  --color-paper-2: oklch(99.8% 0.002 155);
-  --color-paper-3: oklch(94.2% 0.016 158);
-  --color-ink: oklch(21.5% 0.028 164);
-  --color-ink-2: oklch(37% 0.022 164);
-  --color-muted: oklch(48.5% 0.018 162);
-  --color-rule: oklch(88.5% 0.012 158);
-  --color-accent: oklch(40.5% 0.095 164);
-  --color-accent-2: oklch(33.5% 0.088 164);
-  --color-accent-ink: oklch(99% 0.004 155);
-  --color-focus: oklch(40.5% 0.095 164);
-  --color-peach: oklch(85.5% 0.115 84);
-  --color-peach-soft: oklch(94.8% 0.036 86);
-  --color-peach-ink: oklch(24% 0.035 164);
-  --color-card: oklch(99.8% 0.002 155);
-  --color-card-ink: oklch(21.5% 0.028 164);
+  /* Crisp Warm Paper + Vibrant Cobalt + Warm Marigold Gold */
+  --color-error: oklch(54% 0.2 25);
+  --color-success: oklch(50% 0.14 155);
+  --color-paper: oklch(97.6% 0.008 82);
+  --color-paper-2: oklch(99.8% 0.002 82);
+  --color-paper-3: oklch(93.8% 0.03 248);
+  --color-ink: oklch(21.5% 0.042 258);
+  --color-ink-2: oklch(36.5% 0.032 258);
+  --color-muted: oklch(48.5% 0.025 256);
+  --color-rule: oklch(88.5% 0.016 250);
+  --color-accent: oklch(48.5% 0.19 256);
+  --color-accent-2: oklch(40.5% 0.18 256);
+  --color-accent-ink: oklch(99% 0.004 256);
+  --color-focus: oklch(48.5% 0.19 256);
+  --color-peach: oklch(81.5% 0.165 76);
+  --color-peach-soft: oklch(94.5% 0.045 80);
+  --color-peach-ink: oklch(21.5% 0.042 258);
+  --color-card: oklch(99.8% 0.002 82);
+  --color-card-ink: oklch(21.5% 0.042 258);
 
   --font-display: var(--font-newsreader), "Newsreader", Georgia, Cambria, serif;
   --font-body: var(--font-dm-sans), "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-outlier: var(--font-display);
   --font-sans: var(--font-dm-sans), "DM Sans", ui-sans-serif, system-ui, sans-serif;
 
-  /* Deliberate tiered radius hierarchy (not one radius on everything) */
-  --radius-card: 12px;
-  --radius-control: 8px;
+  --radius-card: 16px;
+  --radius-control: 10px;
   --radius-pill: 999px;
 
-  --shadow-card: 0 18px 40px -24px oklch(21.5% 0.028 164 / 0.16);
-  --shadow-accent: 0 14px 28px -16px oklch(40.5% 0.095 164 / 0.28);
-  --tracking-display: -0.024em;
+  --shadow-card: 0 18px 38px -18px oklch(21.5% 0.042 258 / 0.14);
+  --shadow-accent: 0 16px 32px -14px oklch(48.5% 0.19 256 / 0.28);
+  --tracking-display: -0.022em;
 }
 :root {
   color-scheme: light;
@@ -80,7 +79,7 @@
   --z-tooltip: 600;
   --rule-hair: 1px;
   --rule-bar: 2px;
-  --display-weight: 500;
+  --display-weight: 600;
 }
 @media (max-width: 60rem) {
   :root {

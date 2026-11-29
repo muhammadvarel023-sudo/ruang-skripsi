@@ -1,24 +1,29 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
-import { APPLE_SPRING } from "@/lib/motion";
+import {
+  ArrowRight,
+  BookMarked,
+  MessageSquareText,
+  ShieldCheck,
+  Users,
+} from "lucide-react";
 
 const STEPS = [
   {
     num: "01",
     title: "Pilih Bab & Paket",
-    desc: "Tentukan paket Bab 1, Bab 2, atau Bab 3 sesuai titik progres skripsimu.",
+    desc: "Pilih paket Bab 1, Bab 2, atau Bab 3 sesuai titik progres skripsimu.",
   },
   {
     num: "02",
     title: "Isi Form Singkat",
-    desc: "Tulis nama, kampus, konsentrasi, pendekatan riset, serta topik atau kendala utamamu.",
+    desc: "Tulis nama, asal kampus Bandung, konsentrasi, pendekatan riset, dan topiknya.",
   },
   {
     num: "03",
     title: "Konfirmasi Chat",
-    desc: "Kode pesanan dan rincian pembayaran otomatis siap dikirim ke admin via Telegram atau LINE.",
+    desc: "Kode pesanan otomatis siap dikirim ke admin via Telegram atau LINE.",
   },
   {
     num: "04",
@@ -29,18 +34,22 @@ const STEPS = [
 
 const INTEGRITY_PILLARS = [
   {
+    icon: BookMarked,
     title: "Diskusi Berbasis Literatur",
     desc: "Rekomendasi teori dan metode berangkat dari rujukan ilmiah yang dapat ditelusuri.",
   },
   {
+    icon: Users,
     title: "Mentoring Kolaboratif 1-on-1",
     desc: "Setiap keputusan judul, kerangka konsep, dan desain riset didiskusikan dua arah.",
   },
   {
+    icon: MessageSquareText,
     title: "Memahami Riset Sendiri",
     desc: "Membantumu menguasai logika penelitian agar percaya diri saat bimbingan dan sidang.",
   },
   {
+    icon: ShieldCheck,
     title: "Tanggung Jawab Akademik",
     desc: "Kami mendampingi proses berpikirmu, bukan menggantikan hak dan tugas menulismu.",
   },
@@ -51,7 +60,7 @@ export function HowItWorks() {
 
   return (
     <>
-      {/* How It Works: Sequential 4-Step Editorial Rail */}
+      {/* How It Works: 4-Step Connected Cards */}
       <section
         id="cara-kerja"
         className="scroll-mt-20 border-t border-rule bg-paper-2 py-16 sm:py-24"
@@ -59,103 +68,117 @@ export function HowItWorks() {
         <div className="container">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
-              <h2 className="font-display text-ink">
-                Empat langkah ringkas untuk mulai berdiskusi.
+              <span className="inline-flex items-center rounded-full bg-paper-3 px-3 py-1 text-xs font-semibold text-accent">
+                Alur Pemesanan &amp; Sesi
+              </span>
+              <h2 className="mt-3 font-display text-ink">
+                Empat langkah mudah untuk mulai berdiskusi.
               </h2>
-              <p className="mt-2.5 max-w-[52ch] text-base leading-relaxed text-ink-2">
-                Dari memilih paket sampai menyepakati jadwal sesi pertama bersama
-                mentor.
+              <p className="mt-2 max-w-[48ch] text-base text-ink-2">
+                Prosesnya ringkas dari memilih paket sampai menyepakati jadwal
+                sesi bersama mentor.
               </p>
             </div>
             <a href="#layanan" className="btn-quiet self-start md:self-auto">
-              Lihat Daftar Paket
+              <span>Temukan Arah Penelitianmu</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>
 
-          <ol className="mt-10 grid divide-y divide-rule border-y border-rule sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
-            {STEPS.map((step, i) => {
-              const isActive = activeStep === i;
-              return (
-                <li key={step.num} className="relative">
-                  <button
-                    type="button"
-                    onClick={() => setActiveStep(i)}
-                    onMouseEnter={() => setActiveStep(i)}
-                    className={`flex h-full w-full flex-col justify-between px-4 py-6 text-left transition-colors duration-150 sm:px-6 sm:py-7 cursor-pointer ${
-                      isActive ? "bg-paper-3/50" : "bg-transparent hover:bg-paper"
-                    }`}
-                  >
-                    {isActive && (
-                      <motion.span
-                        layoutId="activeStepRule"
-                        transition={APPLE_SPRING}
-                        className="absolute inset-x-0 top-0 h-[2px] bg-accent"
-                      />
-                    )}
-                    <span
-                      className={`num font-display text-2xl font-semibold ${
-                        isActive ? "text-accent" : "text-muted"
+          <div className="relative mt-10">
+            <div
+              aria-hidden="true"
+              className="absolute left-8 right-8 top-10 hidden h-[2px] bg-rule lg:block"
+            />
+
+            <ol className="relative z-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {STEPS.map((step, i) => {
+                const isActive = activeStep === i;
+                return (
+                  <li key={step.num}>
+                    <button
+                      type="button"
+                      onClick={() => setActiveStep(i)}
+                      onMouseEnter={() => setActiveStep(i)}
+                      className={`flex h-full w-full flex-col justify-between rounded-[16px] border p-6 text-left transition-colors duration-150 active:translate-y-px cursor-pointer ${
+                        isActive
+                          ? "border-accent bg-paper shadow-[var(--shadow-card)]"
+                          : "border-rule bg-paper-2 hover:border-accent/50"
                       }`}
                     >
-                      {step.num}
-                    </span>
+                      <span
+                        className={`num inline-flex h-10 w-10 items-center justify-center rounded-[10px] text-sm font-bold transition-colors duration-150 ${
+                          isActive
+                            ? "bg-accent text-accent-ink"
+                            : "bg-paper-3 text-accent"
+                        }`}
+                      >
+                        {step.num}
+                      </span>
 
-                    <div className="mt-6">
-                      <h3 className="font-display text-lg font-semibold text-ink">
-                        {step.title}
-                      </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-ink-2">
-                        {step.desc}
-                      </p>
-                    </div>
-                  </button>
-                </li>
-              );
-            })}
-          </ol>
+                      <div className="mt-5">
+                        <h3 className="font-display text-lg font-semibold text-ink">
+                          {step.title}
+                        </h3>
+                        <p className="mt-2 text-sm leading-relaxed text-ink-2">
+                          {step.desc}
+                        </p>
+                      </div>
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
         </div>
       </section>
 
-      {/* Academic Integrity: High-Contrast Dark Ink Manifesto Band */}
+      {/* Academic Integrity: Soft Paper-3 Contrast Band with 4 Pillars */}
       <section
         id="prinsip"
-        className="scroll-mt-20 bg-ink py-16 text-paper-2 sm:py-24"
+        className="scroll-mt-20 border-t border-rule bg-paper-3 py-16 sm:py-24"
       >
         <div className="container">
-          <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-5">
-              <h2 className="font-display text-paper-2">
+              <span className="inline-flex items-center rounded-full bg-[var(--color-peach)] px-3 py-1 text-xs font-semibold text-ink">
+                Komitmen Etika Akademik
+              </span>
+              <h2 className="mt-3 font-display text-ink">
                 Mendampingi berpikir, bukan menggantikanmu.
               </h2>
-              <p className="mt-4 text-base leading-relaxed text-paper-2/80">
+              <p className="mt-4 text-base leading-relaxed text-ink-2">
                 TelisikRiset hadir sebagai teman diskusi dan brainstorming
                 akademik. Kamu tetap menjadi penulis dan pemilik penuh atas
-                skripsimu, dengan arahan yang membantumu memahami setiap bagiannya.
+                skripsimu, dengan arahan yang membantumu memahami setiap
+                bagiannya.
               </p>
 
-              <div className="mt-7 border-l-2 border-[var(--color-peach)] pl-4">
-                <p className="font-display text-base font-semibold text-paper-2">
-                  Bukan jasa pembuatan skripsi (joki)
+              <div className="mt-6 border-l-2 border-accent bg-paper-2 p-5 rounded-r-[12px]">
+                <p className="font-display text-base font-semibold text-ink">
+                  Bukan Jasa Pembuatan Skripsi (Joki)
                 </p>
-                <p className="mt-1.5 text-xs leading-relaxed text-paper-2/75">
+                <p className="mt-1.5 text-xs leading-relaxed text-ink-2">
                   Keputusan akhir persetujuan judul, draft, dan kelulusan tetap
                   berada di tangan dosen pembimbing serta hasil kerjamu sendiri.
                 </p>
               </div>
             </div>
 
-            <div className="grid border-t border-paper-2/15 sm:grid-cols-2 lg:col-span-7 lg:border-t-0">
-              {INTEGRITY_PILLARS.map((item, idx) => (
-                <div
-                  key={item.title}
-                  className={`border-b border-paper-2/15 py-6 sm:px-6 ${
-                    idx % 2 === 1 ? "sm:border-l" : "sm:pl-0"
-                  }`}
-                >
-                  <h3 className="font-display text-lg font-semibold text-paper-2">
+            <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+              {INTEGRITY_PILLARS.map((item) => (
+                <div key={item.title} className="surface-card p-6">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-[10px] bg-paper-3 text-accent">
+                    <item.icon
+                      className="h-5 w-5"
+                      strokeWidth={2.1}
+                      aria-hidden="true"
+                    />
+                  </span>
+                  <h3 className="mt-4 font-display text-lg font-semibold text-ink">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-paper-2/75">
+                  <p className="mt-2 text-sm leading-relaxed text-ink-2">
                     {item.desc}
                   </p>
                 </div>

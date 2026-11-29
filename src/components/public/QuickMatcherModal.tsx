@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X } from "lucide-react";
+import { ArrowRight, Compass, X } from "lucide-react";
 import type { CategoryDTO } from "@/lib/types";
 import { APPLE_EASE } from "@/lib/motion";
 
@@ -116,51 +116,60 @@ export function QuickMatcherModal({
             transition={{ duration: 0.24, ease: APPLE_EASE }}
             className="surface-elevated relative z-10 flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden"
           >
-            <div className="flex items-start justify-between border-b border-rule bg-paper-3/65 px-6 py-5 text-ink">
-              <div>
-                <h3
-                  id="matcher-title"
-                  className="font-display text-xl font-semibold text-ink"
-                >
-                  Bantu Pilih Paket yang Tepat
-                </h3>
-                <p className="mt-1 text-xs text-ink-2">
-                  Pilih satu kondisi yang paling menggambarkan progres
-                  skripsimu saat ini.
-                </p>
+            <div className="flex items-start justify-between border-b border-rule bg-paper-3 px-6 py-5 text-ink">
+              <div className="flex items-center gap-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-accent text-accent-ink">
+                  <Compass className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <div>
+                  <h3
+                    id="matcher-title"
+                    className="font-display text-lg font-semibold text-ink"
+                  >
+                    Bantu Pilih Paket yang Tepat
+                  </h3>
+                  <p className="mt-0.5 text-xs text-ink-2">
+                    Pilih satu kondisi yang paling menggambarkan progres
+                    skripsimu saat ini.
+                  </p>
+                </div>
               </div>
               <button
                 type="button"
                 onClick={onClose}
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] border border-rule bg-paper-2 text-ink transition-colors duration-150 hover:border-accent hover:text-accent active:translate-y-px cursor-pointer"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] border border-rule bg-paper-2 text-ink transition-colors duration-150 hover:bg-accent hover:text-accent-ink active:translate-y-px cursor-pointer"
                 aria-label="Tutup dialog"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="overflow-y-auto bg-paper-2">
-              <div className="divide-y divide-rule">
+            <div className="overflow-y-auto bg-paper p-5 sm:p-6">
+              <div className="grid gap-3 sm:grid-cols-2">
                 {DIAGNOSTIC_OPTIONS.map((opt) => (
                   <button
                     key={opt.id}
                     type="button"
                     onClick={() => handlePick(opt.targetSlug)}
-                    className="group flex w-full flex-col justify-between gap-2 px-6 py-4 text-left transition-colors duration-150 hover:bg-paper-3/50 sm:flex-row sm:items-center cursor-pointer"
+                    className="group flex flex-col justify-between rounded-[14px] border border-rule bg-paper-2 p-4 text-left transition-colors duration-150 hover:border-accent active:translate-y-px cursor-pointer"
                   >
-                    <div className="min-w-0 pr-4">
-                      <span className="text-xs font-semibold text-accent">
+                    <div>
+                      <span className="inline-block rounded-[6px] bg-paper-3 px-2 py-0.5 text-xs font-semibold text-accent">
                         {opt.chapter}
                       </span>
-                      <p className="mt-0.5 font-display text-base font-semibold leading-snug text-ink transition-colors duration-150 group-hover:text-accent">
+                      <p className="mt-2 font-display text-base font-semibold leading-snug text-ink transition-colors duration-150 group-hover:text-accent">
                         {opt.title}
                       </p>
-                      <p className="mt-1 text-xs leading-relaxed text-ink-2">
+                      <p className="mt-1.5 text-xs leading-relaxed text-ink-2">
                         {opt.desc}
                       </p>
                     </div>
-                    <span className="shrink-0 text-xs font-semibold text-accent">
-                      Pilih kondisi ini
+                    <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-accent">
+                      <span>Lihat rekomendasi</span>
+                      <ArrowRight
+                        className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      />
                     </span>
                   </button>
                 ))}

@@ -43,39 +43,57 @@ export function FaqSection() {
       <div className="container">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
-            <h2 className="font-display text-ink">
-              Pertanyaan yang sering diajukan.
+            <span className="inline-flex items-center rounded-full bg-paper-3 px-3 py-1 text-xs font-semibold text-accent">
+              Pertanyaan Umum
+            </span>
+            <h2 className="mt-3 font-display text-ink">
+              Hal yang sering ditanyakan mahasiswa.
             </h2>
             <p className="mt-3 text-base leading-relaxed text-ink-2">
-              Jawaban jelas seputar cakupan riset kualitatif, tarif flat, dan
+              Jawaban jujur seputar cakupan riset kualitatif, tarif flat, dan
               ketentuan sesi pendampingan.
             </p>
           </div>
 
-          <div className="divide-y divide-rule border-y border-rule lg:col-span-8">
+          <div className="space-y-3 lg:col-span-8">
             {faqs.map((item, idx) => {
               const isOpen = openIndex === idx;
               return (
-                <div key={item.q}>
+                <div
+                  key={item.q}
+                  className={`rounded-[16px] border transition-colors duration-150 ${
+                    isOpen
+                      ? "border-accent bg-paper-2 shadow-[var(--shadow-card)]"
+                      : "border-rule bg-paper-2/85 hover:border-accent/45"
+                  }`}
+                >
                   <button
                     type="button"
                     aria-expanded={isOpen}
                     onClick={() => setOpenIndex(isOpen ? null : idx)}
-                    className="flex w-full items-center justify-between gap-4 py-5 text-left transition-colors duration-150 hover:text-accent cursor-pointer"
+                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left sm:px-6 sm:py-5 cursor-pointer"
                   >
                     <span
-                      className={`font-display text-lg font-semibold sm:text-xl ${
+                      className={`font-display text-lg font-semibold ${
                         isOpen ? "text-accent" : "text-ink"
                       }`}
                     >
                       {item.q}
                     </span>
-                    <ChevronDown
-                      className={`h-4 w-4 shrink-0 text-accent transition-transform duration-200 motion-reduce:transition-none ${
-                        isOpen ? "rotate-180" : ""
+                    <span
+                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] transition-colors duration-150 ${
+                        isOpen
+                          ? "bg-accent text-accent-ink"
+                          : "bg-paper-3 text-accent"
                       }`}
-                      aria-hidden="true"
-                    />
+                    >
+                      <ChevronDown
+                        className={`h-4 w-4 transition-transform duration-200 motion-reduce:transition-none ${
+                          isOpen ? "rotate-180" : ""
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </span>
                   </button>
 
                   <AnimatePresence initial={false}>
@@ -85,11 +103,12 @@ export function FaqSection() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -4 }}
                         transition={{ duration: 0.18, ease: APPLE_EASE }}
-                        className="pb-5 pr-8"
                       >
-                        <p className="max-w-[66ch] text-sm leading-relaxed text-ink-2">
-                          {item.a}
-                        </p>
+                        <div className="border-t border-rule px-5 py-4 sm:px-6">
+                          <p className="max-w-[65ch] text-sm leading-relaxed text-ink-2">
+                            {item.a}
+                          </p>
+                        </div>
                       </motion.div>
                     )}
                   </AnimatePresence>

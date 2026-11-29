@@ -2,8 +2,13 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Check } from "lucide-react";
-import { APPLE_EASE, APPLE_SPRING } from "@/lib/motion";
+import {
+  ArrowRight,
+  Check,
+  MessageCircleQuestion,
+  Sparkles,
+} from "lucide-react";
+import { APPLE_BUBBLE_SPRING, APPLE_EASE, APPLE_SPRING } from "@/lib/motion";
 
 interface ThesisFlowDiagramProps {
   onJumpToChapter: (chapterIndex: number) => void;
@@ -84,25 +89,33 @@ export function ThesisFlowDiagram({ onJumpToChapter }: ThesisFlowDiagramProps) {
     <section
       id="peta-riset"
       aria-label="Peta jalan penyusunan skripsi interaktif"
-      className="scroll-mt-20 bg-paper-3/65 py-16 sm:py-24"
+      className="scroll-mt-20 bg-paper-3 py-16 sm:py-24"
     >
       <div className="container">
-        <div className="max-w-2xl">
-          <h2 className="font-display text-ink">
-            Mulai dari bingung sampai siap bimbingan.
-          </h2>
-          <p className="mt-3 max-w-[54ch] text-base leading-relaxed text-ink-2">
-            Pilih tahap yang paling menggambarkan posisimu sekarang untuk melihat
-            arah diskusi dan hasil konkret tiap sesinya.
-          </p>
+        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div>
+            <span className="inline-flex items-center rounded-full bg-[var(--color-peach)] px-3 py-1 text-xs font-semibold text-ink">
+              Peta Riset Interaktif
+            </span>
+            <h2 className="mt-3 font-display text-ink">
+              Mulai dari bingung sampai siap bimbingan.
+            </h2>
+            <p className="mt-2.5 max-w-[52ch] text-base leading-relaxed text-ink-2">
+              Pilih tahap yang paling menggambarkan posisimu sekarang untuk
+              melihat arah diskusi dan hasil konkretnya.
+            </p>
+          </div>
         </div>
 
-        {/* Sequential Progress Track + Interactive Stage Strip */}
-        <div className="mt-10 overflow-hidden rounded-[12px] border border-rule bg-paper-2">
-          {/* GPU-accelerated progress rail */}
-          <div className="h-[3px] w-full bg-paper-3" aria-hidden="true">
+        {/* Connected Interactive Flowchart Nodes */}
+        <div className="relative mt-10">
+          {/* Desktop connector bar (GPU scaleX) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-10 right-10 top-11 hidden h-[3px] overflow-hidden rounded-full bg-rule lg:block"
+          >
             <motion.div
-              className="h-full origin-left bg-accent"
+              className="h-full w-full origin-left bg-accent"
               animate={{ scaleX: progressScale }}
               transition={APPLE_SPRING}
             />
@@ -111,33 +124,43 @@ export function ThesisFlowDiagram({ onJumpToChapter }: ThesisFlowDiagramProps) {
           <div
             role="tablist"
             aria-label="Urutan tahap penyusunan skripsi"
-            className="grid divide-y divide-rule md:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-y-0"
+            className="relative z-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4"
           >
             {FLOW_NODES.map((node, idx) => {
               const isActive = idx === activeIdx;
               const isPassed = idx <= activeIdx;
               return (
-                <button
+                <motion.button
                   key={node.id}
                   type="button"
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveIdx(idx)}
-                  className={`relative flex flex-col justify-between p-5 text-left transition-colors duration-150 cursor-pointer ${
+                  whileTap={{ scale: 0.985 }}
+                  transition={APPLE_BUBBLE_SPRING}
+                  className={`flex flex-col justify-between rounded-[16px] border p-5 text-left transition-colors duration-150 cursor-pointer ${
                     isActive
-                      ? "bg-paper-3/55"
-                      : "bg-paper-2 hover:bg-paper"
+                      ? "border-accent bg-paper-2 shadow-[var(--shadow-accent)]"
+                      : "border-rule bg-paper-2/90 hover:border-accent/50 hover:bg-paper-2"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span
-                      className={`num font-display text-lg font-semibold ${
-                        isPassed ? "text-accent" : "text-muted"
+                      className={`num inline-flex h-9 w-9 items-center justify-center rounded-[10px] text-sm font-bold transition-colors duration-150 ${
+                        isPassed
+                          ? "bg-accent text-accent-ink"
+                          : "bg-paper-3 text-ink-2"
                       }`}
                     >
                       {node.step}
                     </span>
-                    <span className="text-xs font-medium text-muted">
+                    <span
+                      className={`rounded-full px-3 py-1 text-xs font-semibold ${
+                        isActive
+                          ? "bg-[var(--color-peach)] text-ink"
+                          : "bg-paper-3 text-ink-2"
+                      }`}
+                    >
                       {node.short}
                     </span>
                   </div>
@@ -150,86 +173,70 @@ export function ThesisFlowDiagram({ onJumpToChapter }: ThesisFlowDiagramProps) {
                       {node.studentBubble}
                     </p>
                   </div>
-
-                  {isActive && (
-                    <motion.span
-                      layoutId="activeFlowUnderline"
-                      transition={APPLE_SPRING}
-                      className="absolute inset-x-0 bottom-0 h-[2px] bg-accent"
-                    />
-                  )}
-                </button>
+                </motion.button>
               );
             })}
           </div>
-
-          {/* Active Stage Dialogue & Outputs (Flat hairline-divided panel, zero card-in-card) */}
-          <div className="border-t border-rule bg-paper px-5 py-6 sm:px-7">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={current.id}
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -4 }}
-                transition={{ duration: 0.22, ease: APPLE_EASE }}
-                className="grid gap-6 lg:grid-cols-12 lg:items-center"
-              >
-                <div className="space-y-4 lg:col-span-7">
-                  <div>
-                    <p className="text-xs font-semibold text-muted">
-                      Kendala yang sering muncul
-                    </p>
-                    <p className="mt-1 text-sm leading-relaxed text-ink-2">
-                      &ldquo;{current.studentBubble}&rdquo;
-                    </p>
-                  </div>
-
-                  <div className="border-l-2 border-accent pl-4">
-                    <p className="text-xs font-semibold text-accent">
-                      Arah pendampingan 1-on-1
-                    </p>
-                    <p className="mt-1 font-display text-lg font-medium leading-snug text-ink">
-                      {current.mentorBubble}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex flex-col justify-between gap-5 border-t border-rule pt-5 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
-                  <div>
-                    <p className="text-xs font-semibold text-muted">
-                      Hasil konkret tahap ini
-                    </p>
-                    <ul className="mt-2.5 space-y-2">
-                      {current.outputs.map((item) => (
-                        <li
-                          key={item}
-                          className="flex items-start gap-2 text-sm font-medium text-ink"
-                        >
-                          <Check
-                            className="mt-0.5 h-4 w-4 shrink-0 text-accent"
-                            strokeWidth={2.4}
-                            aria-hidden="true"
-                          />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div>
-                    <a
-                      href="#layanan"
-                      onClick={() => onJumpToChapter(current.chapterIndex)}
-                      className="btn-primary text-sm"
-                    >
-                      Lihat Paket Terkait
-                    </a>
-                  </div>
-                </div>
-              </motion.div>
-            </AnimatePresence>
-          </div>
         </div>
+
+        {/* Active Stage Dialogue & Deliverables */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={current.id}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.24, ease: APPLE_EASE }}
+            className="surface-elevated mt-6 grid gap-6 p-6 lg:grid-cols-12 lg:items-center"
+          >
+            <div className="space-y-3 lg:col-span-7">
+              <div className="inline-flex max-w-xl items-start gap-2.5 rounded-[12px] border border-rule bg-paper p-3.5 text-sm text-ink-2">
+                <MessageCircleQuestion
+                  className="mt-0.5 h-4 w-4 shrink-0 text-accent"
+                  aria-hidden="true"
+                />
+                <span>{current.studentBubble}</span>
+              </div>
+
+              <div className="flex max-w-xl items-start gap-2.5 rounded-[12px] bg-paper-3 p-3.5 text-sm font-semibold text-ink sm:ml-6">
+                <Sparkles
+                  className="mt-0.5 h-4 w-4 shrink-0 text-accent"
+                  aria-hidden="true"
+                />
+                <span>{current.mentorBubble}</span>
+              </div>
+            </div>
+
+            <div className="flex flex-col items-start gap-4 lg:col-span-5 lg:items-end">
+              <div className="flex flex-wrap gap-2 lg:justify-end">
+                {current.outputs.map((chip, cIdx) => (
+                  <motion.span
+                    key={chip}
+                    initial={{ opacity: 0, scale: 0.94 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{
+                      ...APPLE_BUBBLE_SPRING,
+                      delay: 0.04 + cIdx * 0.04,
+                    }}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-peach-soft)] px-3.5 py-2 text-xs font-semibold text-ink"
+                  >
+                    <Check className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                    <span>{chip}</span>
+                  </motion.span>
+                ))}
+              </div>
+
+              <a
+                href="#layanan"
+                onClick={() => onJumpToChapter(current.chapterIndex)}
+                className="btn-primary text-sm"
+              >
+                <span>Lihat Paket Terkait</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
+          </motion.div>
+        </AnimatePresence>
       </div>
     </section>
   );

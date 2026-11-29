@@ -1,7 +1,7 @@
-/* Hallmark · shape: Editorial Research Studio · genre: editorial · theme: custom (Alabaster + Botanical Pine + Ochre Highlighter) · redesign: full
- * hero: Stage · nav: edge-aligned · footer: colophon block · imagery: interactive thesis draft annotator · signature: live qualitative thesis revision sheet
- * axes: light/editorial-serif/natural · posture: restrained-editorial · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: none, eliminated SaaS card-in-card chrome, eyebrow pills, decorative dots, and generic Inter/Jakarta pairing */
+/* Hallmark · shape: Editorial Research Studio · genre: editorial · theme: custom (Warm Paper + Vibrant Cobalt + Marigold Gold) · redesign: full
+ * hero: Stage · nav: edge-aligned · footer: colophon block · imagery: interactive thesis draft studio · signature: high-contrast manuscript revision studio
+ * axes: light/editorial-serif/warm-cobalt · posture: vibrant-editorial · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: none, vibrant contrast and structured depth without SaaS generic defaults */
 @import "tailwindcss";
 @import "./tokens.css";
 @import "./base.css" layer(base);
@@ -21,7 +21,7 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    background: color-mix(in oklab, var(--color-accent) 40%, var(--color-rule));
+    background: color-mix(in oklab, var(--color-accent) 42%, var(--color-rule));
     border-radius: var(--radius-pill);
   }
 
@@ -30,7 +30,7 @@
   }
 }
 
-/* Primary Botanical Ink CTA */
+/* Primary Vibrant Cobalt CTA */
 .btn-primary {
   display: inline-flex;
   align-items: center;
@@ -49,6 +49,7 @@
   white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
+  box-shadow: var(--shadow-accent);
   transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
 }
 
@@ -66,6 +67,7 @@
   opacity: 0.5;
   cursor: not-allowed;
   transform: none;
+  box-shadow: none;
 }
 
 /* Secondary Quiet Outlined Button */
@@ -106,7 +108,7 @@
   transform: none;
 }
 
-/* Secondary High-Contrast Outlined Button (single filled primary invariant) */
+/* High-Contrast Outlined Ink Button */
 .btn-ink {
   display: inline-flex;
   align-items: center;
@@ -116,7 +118,7 @@
   padding: 0 var(--space-lg);
   border: var(--rule-hair) solid var(--color-ink);
   border-radius: var(--radius-control);
-  background: transparent;
+  background: var(--color-paper-2);
   color: var(--color-ink);
   font-family: var(--font-body);
   font-size: var(--text-sm);
@@ -129,9 +131,9 @@
 }
 
 .btn-ink:hover {
-  background: var(--color-paper-3);
-  border-color: var(--color-accent);
-  color: var(--color-accent-2);
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-paper-2);
 }
 
 .btn-ink:active {
@@ -144,6 +146,7 @@
   color: var(--color-ink);
   border: var(--rule-hair) solid var(--color-rule);
   border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
 }
 
 .surface-elevated {
@@ -167,12 +170,21 @@
   border-radius: var(--radius-card);
 }
 
-/* Subtle highlighter underline used sparingly in the signature manuscript */
+/* Subtle notebook dot-grid background for the hero studio stage */
+.bg-notebook-dots {
+  background-image: radial-gradient(
+    color-mix(in oklab, var(--color-accent) 22%, transparent) 1.25px,
+    transparent 1.25px
+  );
+  background-size: 20px 20px;
+}
+
+/* Warm highlighter accent on revised manuscript text */
 .highlighter-mark {
   background: linear-gradient(
     to top,
-    var(--color-peach-soft) 42%,
-    transparent 42%
+    var(--color-peach-soft) 45%,
+    transparent 45%
   );
   padding-inline: var(--space-3xs);
 }
