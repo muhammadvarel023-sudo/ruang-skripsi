@@ -92,8 +92,8 @@ export function Hero({
 
             <p className="lead mt-5 text-ink-2">
               Temukan arah penelitian kualitatifmu melalui diskusi, brainstorming, dan
-              pendampingan 1-on-1—dirancang khusus untuk jurusan Public Relations serta
-              terbuka untuk seluruh peminatan Ilmu Komunikasi.
+              pendampingan 1-on-1. Layanan ini berfokus pada jurusan Public Relations,
+              namun tetap terbuka untuk seluruh peminatan Ilmu Komunikasi.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3.5">

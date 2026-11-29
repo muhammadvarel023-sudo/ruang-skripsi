@@ -17,7 +17,7 @@ async function main() {
     {
       key: "wa_template",
       value:
-        "Halo Admin TelisikRiset, saya ingin konfirmasi & kirim bukti pembayaran konsultasi skripsi (Komunikasi — Kualitatif):\n\nKode Pesanan: {{orderCode}}\nNama: {{studentName}}\nAsal Kampus: {{campusName}}\nProdi / Konsentrasi: {{major}}\nPaket: {{categoryName}} — {{packageName}}\nTotal Paket: {{price}}\nSkema Bayar: {{paymentPlan}} ({{amountDueNow}})\nPendekatan Kualitatif: {{researchType}}\nTopik/Judul: {{topicOrTitle}}\n\nBerikut saya lampirkan bukti transfernya. Mohon info jadwal sesinya ya!",
+        "Halo Admin TelisikRiset, saya ingin konfirmasi & kirim bukti pembayaran konsultasi skripsi (Komunikasi Kualitatif):\n\nKode Pesanan: {{orderCode}}\nNama: {{studentName}}\nAsal Kampus: {{campusName}}\nProdi / Konsentrasi: {{major}}\nPaket: {{categoryName}} ({{packageName}})\nTotal Paket: {{price}}\nSkema Bayar: {{paymentPlan}} ({{amountDueNow}})\nPendekatan Kualitatif: {{researchType}}\nTopik/Judul: {{topicOrTitle}}\n\nBerikut saya lampirkan bukti transfernya. Mohon info jadwal sesinya ya!",
     },
   ];
 
@@ -38,7 +38,7 @@ async function main() {
       shortLabel: "Bab 1",
       slug: "bab-1-pendahuluan",
       description:
-        "Fondasi penelitian kualitatif Ilmu Komunikasi—mulai dari mematangkan fenomena komunikasi, menyiapkan 2 opsi judul & rumusan masalah, hingga menyusun Bab 1 utuh.",
+        "Fondasi penelitian kualitatif Ilmu Komunikasi, mulai dari mematangkan fenomena komunikasi, menyiapkan 2 opsi judul & rumusan masalah, hingga menyusun Bab 1 utuh.",
       sortOrder: 1,
       isActive: true,
     },
@@ -66,7 +66,7 @@ async function main() {
       shortLabel: "Bab 3",
       slug: "bab-3-metodologi-penelitian",
       description:
-        "Merancang dan mengevaluasi metodologi penelitian kualitatif komunikasi—mulai dari paradigma, tradisi (studi kasus, fenomenologi, semiotika, wacana, etnografi), informan, hingga keabsahan data.",
+        "Merancang dan mengevaluasi metodologi penelitian kualitatif komunikasi, mulai dari paradigma, tradisi (studi kasus, fenomenologi, semiotika, wacana, etnografi), informan, hingga keabsahan data.",
       sortOrder: 3,
       isActive: true,
     },
@@ -106,7 +106,7 @@ async function main() {
         slug: "bab-1-pendahuluan-terstruktur",
         badge: "Paling Lengkap",
         shortDescription:
-          "Pendampingan menyeluruh menyusun alur logika Bab 1—dari latar belakang & arah data pendukung, fokus masalah, tujuan, hingga manfaat penelitian—sampai draft solid.",
+          "Pendampingan menyeluruh menyusun alur logika Bab 1, dari latar belakang dan arah data pendukung, fokus masalah, tujuan, hingga manfaat penelitian sampai draft solid.",
         studentCondition:
           "Ingin dibimbing menyusun kerangka & alur Bab 1 secara utuh, runtut, dan argumentatif agar siap maju bimbingan.",
         outputs: JSON.stringify([
@@ -178,7 +178,7 @@ async function main() {
         slug: "bab-2-comprehensive-literature-research",
         badge: "Pendampingan Penuh",
         shortDescription:
-          "Pendampingan paling komprehensif untuk membangun Bab 2 dari nol—mulai dari pemetaan konsep komunikasi, pemilihan teori, literatur jurnal, hingga kerangka penelitian.",
+          "Pendampingan paling komprehensif untuk membangun Bab 2 dari nol, mulai dari pemetaan konsep komunikasi, pemilihan teori, literatur jurnal, hingga kerangka penelitian.",
         studentCondition:
           "Belum memiliki landasan teori komunikasi, referensi jurnal akademik, maupun kerangka pemikiran yang terstruktur.",
         outputs: JSON.stringify([
@@ -206,7 +206,7 @@ async function main() {
         slug: "bab-3-methodology-review",
         badge: "Audit Metode",
         shortDescription:
-          "Evaluasi menyeluruh terhadap rancangan metodologi kualitatifmu—memastikan paradigma, tradisi, teknik pengumpulan, dan keabsahan data selaras dengan rumusan masalah.",
+          "Evaluasi menyeluruh terhadap rancangan metodologi kualitatifmu untuk memastikan paradigma, tradisi, teknik pengumpulan, dan keabsahan data selaras dengan rumusan masalah.",
         studentCondition:
           "Sudah memiliki draft Bab 3 kualitatif dan ingin memastikan tidak ada ketidaksinkronan antara paradigma, metode, dan teknik analisis.",
         outputs: JSON.stringify([
@@ -229,7 +229,7 @@ async function main() {
         slug: "bab-3-methodology-development",
         badge: "Paling Populer",
         shortDescription:
-          "Pendampingan merancang Bab 3 kualitatif dari awal—menentukan paradigma, jenis metode kualitatif, kriteria informan/unit analisis, hingga alur analisis data.",
+          "Pendampingan merancang Bab 3 kualitatif dari awal, mulai dari menentukan paradigma, jenis metode kualitatif, kriteria informan/unit analisis, hingga alur analisis data.",
         studentCondition:
           "Masih bingung menentukan paradigma, tradisi kualitatif, kriteria informan, atau teknik analisis data yang paling pas untuk topik komunikasimu.",
         outputs: JSON.stringify([
@@ -251,6 +251,57 @@ async function main() {
 
     for (const pkg of packagesData) {
       await prisma.package.create({ data: pkg });
+    }
+  } else {
+    // Update untouched seeded descriptions that still contain em-dashes
+    const categoryDescriptionUpdates: Record<string, { old: string; clean: string }> = {
+      "bab-1-pendahuluan": {
+        old: "Fondasi penelitian kualitatif Ilmu Komunikasi—mulai dari mematangkan fenomena komunikasi, menyiapkan 2 opsi judul & rumusan masalah, hingga menyusun Bab 1 utuh.",
+        clean:
+          "Fondasi penelitian kualitatif Ilmu Komunikasi, mulai dari mematangkan fenomena komunikasi, menyiapkan 2 opsi judul & rumusan masalah, hingga menyusun Bab 1 utuh.",
+      },
+      "bab-3-metodologi-penelitian": {
+        old: "Merancang dan mengevaluasi metodologi penelitian kualitatif komunikasi—mulai dari paradigma, tradisi (studi kasus, fenomenologi, semiotika, wacana, etnografi), informan, hingga keabsahan data.",
+        clean:
+          "Merancang dan mengevaluasi metodologi penelitian kualitatif komunikasi, mulai dari paradigma, tradisi (studi kasus, fenomenologi, semiotika, wacana, etnografi), informan, hingga keabsahan data.",
+      },
+    };
+
+    for (const [slug, texts] of Object.entries(categoryDescriptionUpdates)) {
+      await prisma.category.updateMany({
+        where: { slug, description: texts.old },
+        data: { description: texts.clean },
+      });
+    }
+
+    const packageDescriptionUpdates: Record<string, { old: string; clean: string }> = {
+      "bab-1-pendahuluan-terstruktur": {
+        old: "Pendampingan menyeluruh menyusun alur logika Bab 1—dari latar belakang & arah data pendukung, fokus masalah, tujuan, hingga manfaat penelitian—sampai draft solid.",
+        clean:
+          "Pendampingan menyeluruh menyusun alur logika Bab 1, dari latar belakang dan arah data pendukung, fokus masalah, tujuan, hingga manfaat penelitian sampai draft solid.",
+      },
+      "bab-2-comprehensive-literature-research": {
+        old: "Pendampingan paling komprehensif untuk membangun Bab 2 dari nol—mulai dari pemetaan konsep komunikasi, pemilihan teori, literatur jurnal, hingga kerangka penelitian.",
+        clean:
+          "Pendampingan paling komprehensif untuk membangun Bab 2 dari nol, mulai dari pemetaan konsep komunikasi, pemilihan teori, literatur jurnal, hingga kerangka penelitian.",
+      },
+      "bab-3-methodology-review": {
+        old: "Evaluasi menyeluruh terhadap rancangan metodologi kualitatifmu—memastikan paradigma, tradisi, teknik pengumpulan, dan keabsahan data selaras dengan rumusan masalah.",
+        clean:
+          "Evaluasi menyeluruh terhadap rancangan metodologi kualitatifmu untuk memastikan paradigma, tradisi, teknik pengumpulan, dan keabsahan data selaras dengan rumusan masalah.",
+      },
+      "bab-3-methodology-development": {
+        old: "Pendampingan merancang Bab 3 kualitatif dari awal—menentukan paradigma, jenis metode kualitatif, kriteria informan/unit analisis, hingga alur analisis data.",
+        clean:
+          "Pendampingan merancang Bab 3 kualitatif dari awal, mulai dari menentukan paradigma, jenis metode kualitatif, kriteria informan/unit analisis, hingga alur analisis data.",
+      },
+    };
+
+    for (const [slug, texts] of Object.entries(packageDescriptionUpdates)) {
+      await prisma.package.updateMany({
+        where: { slug, shortDescription: texts.old },
+        data: { shortDescription: texts.clean },
+      });
     }
   }
 
