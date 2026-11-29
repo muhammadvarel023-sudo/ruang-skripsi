@@ -2,8 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, BookOpenCheck, Database, Target } from "lucide-react";
-import { APPLE_BUBBLE_SPRING, APPLE_EASE, APPLE_SPRING } from "@/lib/motion";
+import { APPLE_EASE, APPLE_SPRING } from "@/lib/motion";
 
 interface ChapterShowcaseProps {
   onJumpToChapter: (chapterIndex: number) => void;
@@ -13,56 +12,74 @@ const METHODS = [
   {
     id: "studi-kasus",
     label: "Studi Kasus",
-    shortDesc: "Menggali satu kasus atau peristiwa komunikasi secara mendalam dan kontekstual.",
+    shortDesc:
+      "Menggali satu kasus atau peristiwa komunikasi secara mendalam dan kontekstual.",
     chapterIndex: 2,
-    focus: "Dinamika peristiwa, strategi, atau fenomena komunikasi pada satu objek kasus nyata.",
+    focus:
+      "Dinamika peristiwa, strategi, atau fenomena komunikasi pada satu objek kasus nyata.",
     data: "Wawancara informan kunci, dokumen internal, dan observasi lapangan.",
-    output: "Batasan kasus jelas, proposisi riset, dan strategi triangulasi sumber.",
+    output:
+      "Batasan kasus jelas, proposisi riset, dan strategi triangulasi sumber.",
   },
   {
     id: "fenomenologi",
     label: "Fenomenologi",
-    shortDesc: "Memahami pengalaman sadar serta pemaknaan personal informan terhadap sebuah realitas.",
+    shortDesc:
+      "Memahami pengalaman sadar serta pemaknaan personal informan terhadap sebuah realitas.",
     chapterIndex: 2,
-    focus: "Makna subjektif dan pengalaman hidup informan dalam konteks komunikasi.",
+    focus:
+      "Makna subjektif dan pengalaman hidup informan dalam konteks komunikasi.",
     data: "Wawancara mendalam terbuka dan refleksi pengalaman informan.",
-    output: "Kriteria informan relevan, konsep bracketing, dan alur reduksi makna.",
+    output:
+      "Kriteria informan relevan, konsep bracketing, dan alur reduksi makna.",
   },
   {
     id: "semiotika",
     label: "Semiotika",
-    shortDesc: "Membaca tanda, simbol visual, pesan tersembunyi, dan mitos budaya pada teks media.",
+    shortDesc:
+      "Membaca tanda, simbol visual, pesan tersembunyi, dan mitos budaya pada teks media.",
     chapterIndex: 2,
-    focus: "Representasi makna melalui tanda verbal maupun visual dalam produk media.",
+    focus:
+      "Representasi makna melalui tanda verbal maupun visual dalam produk media.",
     data: "Potongan adegan film, iklan, poster, atau konten media digital terpilih.",
-    output: "Unit analisis visual terstruktur (Barthes, Peirce, atau Saussure).",
+    output:
+      "Unit analisis visual terstruktur (Barthes, Peirce, atau Saussure).",
   },
   {
     id: "wacana",
     label: "Analisis Wacana",
-    shortDesc: "Membongkar ideologi, relasi kuasa, atau pembingkaian narasi di media massa & digital.",
+    shortDesc:
+      "Membongkar ideologi, relasi kuasa, atau pembingkaian narasi di media massa dan digital.",
     chapterIndex: 2,
-    focus: "Cara bahasa dan teks membentuk konstruksi sosial serta sudut pandang publik.",
+    focus:
+      "Cara bahasa dan teks membentuk konstruksi sosial serta sudut pandang publik.",
     data: "Artikel berita, naskah pidato, atau utas percakapan media sosial berpola.",
-    output: "Matriks teks, kognisi sosial, dan konteks (Van Dijk / Fairclough / Entman).",
+    output:
+      "Matriks teks, kognisi sosial, dan konteks (Van Dijk, Fairclough, atau Entman).",
   },
   {
     id: "netnografi",
     label: "Netnografi",
-    shortDesc: "Meneliti interaksi budaya, norma, dan perilaku komunitas yang hidup di ruang digital.",
+    shortDesc:
+      "Meneliti interaksi budaya, norma, dan perilaku komunitas yang hidup di ruang digital.",
     chapterIndex: 2,
-    focus: "Pola interaksi simbolik, identitas, dan budaya partisipatif di platform daring.",
+    focus:
+      "Pola interaksi simbolik, identitas, dan budaya partisipatif di platform daring.",
     data: "Arsip percakapan komunitas, observasi digital, dan wawancara anggota.",
-    output: "Pemetaan komunitas digital, etika observasi, dan kategorisasi temuan.",
+    output:
+      "Pemetaan komunitas digital, etika observasi, dan kategorisasi temuan.",
   },
   {
     id: "deskriptif",
     label: "Deskriptif Kualitatif",
-    shortDesc: "Memetakan alur strategi komunikasi, kampanye PR, atau implementasi program secara utuh.",
+    shortDesc:
+      "Memetakan alur strategi komunikasi, kampanye PR, atau implementasi program secara utuh.",
     chapterIndex: 2,
-    focus: "Gambaran menyeluruh mengenai perencanaan, pelaksanaan, dan evaluasi komunikasi.",
+    focus:
+      "Gambaran menyeluruh mengenai perencanaan, pelaksanaan, dan evaluasi komunikasi.",
     data: "Wawancara tim pelaksana, arsip program, dan dokumentasi kampanye.",
-    output: "Kategorisasi tema yang rapi dan selaras langsung dengan rumusan masalah.",
+    output:
+      "Kategorisasi tema yang rapi dan selaras langsung dengan rumusan masalah.",
   },
 ];
 
@@ -77,136 +94,124 @@ export function ChapterShowcase({ onJumpToChapter }: ChapterShowcaseProps) {
     >
       <div className="container">
         <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left Intro & Method Pills */}
+          {/* Left Intro & Editorial Method Index */}
           <div className="lg:col-span-5">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-paper-3 px-3 py-1 text-xs font-bold text-accent">
-              Pendekatan Riset Kualitatif
-            </span>
-            <h2 className="mt-3 font-display text-ink">
-              Enam pendekatan yang bisa kita diskusikan.
+            <h2 className="font-display text-ink">
+              Enam pendekatan kualitatif yang bisa kita bedah.
             </h2>
             <p className="mt-3 text-base leading-relaxed text-ink-2">
-              Pilih pendekatan yang sesuai dengan topik komunikasimu untuk melihat fokus,
-              sumber data, dan output sesinya.
+              Pilih tradisi yang paling dekat dengan topik komunikasimu untuk
+              melihat fokus kajian, sumber data, dan hasil sesinya.
             </p>
 
             <div
               role="tablist"
               aria-label="Pilihan pendekatan kualitatif"
-              className="mt-7 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-2"
+              className="mt-7 divide-y divide-rule border-y border-rule"
             >
               {METHODS.map((item, idx) => {
                 const active = idx === activeIndex;
                 return (
-                  <motion.button
+                  <button
                     key={item.id}
                     type="button"
                     role="tab"
                     aria-selected={active}
                     onClick={() => setActiveIndex(idx)}
-                    whileTap={{ scale: 0.97 }}
-                    transition={APPLE_BUBBLE_SPRING}
-                    className={`relative rounded-[14px] border px-4 py-3 text-left text-sm font-bold transition-colors duration-200 cursor-pointer ${
+                    className={`relative flex w-full items-center justify-between py-3.5 pl-4 pr-2 text-left text-sm font-semibold transition-colors duration-150 cursor-pointer ${
                       active
-                        ? "border-accent text-accent-ink"
-                        : "border-rule bg-paper-2 text-ink hover:border-accent/50"
+                        ? "text-accent"
+                        : "text-ink-2 hover:text-ink"
                     }`}
                   >
                     {active && (
                       <motion.span
-                        layoutId="methodPill"
+                        layoutId="methodActiveBar"
                         transition={APPLE_SPRING}
-                        className="absolute inset-0 rounded-[13px] bg-accent"
+                        className="absolute inset-y-1.5 left-0 w-[3px] rounded-full bg-accent"
                       />
                     )}
-                    <span className="relative z-10 block whitespace-nowrap">
-                      {item.label}
+                    <span>{item.label}</span>
+                    <span
+                      className={`text-xs font-normal ${
+                        active ? "text-accent" : "text-muted"
+                      }`}
+                    >
+                      {active ? "Dipilih" : "Lihat"}
                     </span>
-                  </motion.button>
+                  </button>
                 );
               })}
             </div>
           </div>
 
-          {/* Right Structured Method Detail Panel */}
+          {/* Right Single-Surface Editorial Specimen Sheet (zero nested colored cards) */}
           <div className="lg:col-span-7">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={current.id}
-                initial={{ opacity: 0, y: 10, scale: 0.985 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: -6, scale: 0.99 }}
-                transition={{ duration: 0.28, ease: APPLE_EASE }}
-                className="surface-elevated border border-rule p-6 sm:p-8"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-rule pb-5">
-                  <div>
-                    <h3 className="font-display text-2xl font-bold text-ink">
+            <div className="surface-card overflow-hidden">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={current.id}
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -4 }}
+                  transition={{ duration: 0.22, ease: APPLE_EASE }}
+                >
+                  <div className="border-b border-rule px-6 py-6 sm:px-8">
+                    <p className="text-xs font-semibold text-accent">
+                      Tradisi penelitian kualitatif
+                    </p>
+                    <h3 className="mt-1.5 font-display text-3xl font-semibold text-ink">
                       {current.label}
                     </h3>
-                    <p className="mt-1.5 max-w-[52ch] text-sm leading-relaxed text-ink-2">
+                    <p className="mt-2.5 max-w-[56ch] text-sm leading-relaxed text-ink-2">
                       {current.shortDesc}
                     </p>
                   </div>
-                  <span className="rounded-full bg-[var(--color-peach)] px-3 py-1 text-xs font-bold text-[var(--color-peach-ink)]">
-                    Metode Kualitatif
-                  </span>
-                </div>
 
-                <div className="mt-6 grid gap-4 sm:grid-cols-3">
-                  {[
-                    {
-                      icon: Target,
-                      label: "Fokus Utama",
-                      body: current.focus,
-                      bg: "bg-paper-3",
-                    },
-                    {
-                      icon: Database,
-                      label: "Sumber Data",
-                      body: current.data,
-                      bg: "bg-paper",
-                    },
-                    {
-                      icon: BookOpenCheck,
-                      label: "Output Sesi",
-                      body: current.output,
-                      bg: "bg-[var(--color-peach-soft)]",
-                    },
-                  ].map((box, bIdx) => (
-                    <motion.div
-                      key={box.label}
-                      initial={{ opacity: 0, scale: 0.96, y: 6 }}
-                      animate={{ opacity: 1, scale: 1, y: 0 }}
-                      transition={{ ...APPLE_BUBBLE_SPRING, delay: bIdx * 0.05 }}
-                      className={`rounded-[16px] p-4 ${box.bg}`}
+                  <dl className="divide-y divide-rule px-6 sm:px-8">
+                    <div className="grid gap-2 py-5 sm:grid-cols-12">
+                      <dt className="text-xs font-semibold text-ink sm:col-span-4">
+                        Fokus utama
+                      </dt>
+                      <dd className="text-sm leading-relaxed text-ink-2 sm:col-span-8">
+                        {current.focus}
+                      </dd>
+                    </div>
+
+                    <div className="grid gap-2 py-5 sm:grid-cols-12">
+                      <dt className="text-xs font-semibold text-ink sm:col-span-4">
+                        Sumber data
+                      </dt>
+                      <dd className="text-sm leading-relaxed text-ink-2 sm:col-span-8">
+                        {current.data}
+                      </dd>
+                    </div>
+
+                    <div className="grid gap-2 py-5 sm:grid-cols-12">
+                      <dt className="text-xs font-semibold text-accent sm:col-span-4">
+                        Output sesi
+                      </dt>
+                      <dd className="text-sm font-medium leading-relaxed text-ink sm:col-span-8">
+                        {current.output}
+                      </dd>
+                    </div>
+                  </dl>
+
+                  <div className="flex flex-wrap items-center justify-between gap-4 border-t border-rule bg-paper-3/50 px-6 py-5 sm:px-8">
+                    <p className="text-xs text-ink-2">
+                      Masih bingung menentukan pendekatan yang paling pas dengan datamu?
+                    </p>
+                    <a
+                      href="#layanan"
+                      onClick={() => onJumpToChapter(current.chapterIndex)}
+                      className="btn-primary text-sm"
                     >
-                      <div className="flex items-center gap-2 text-xs font-bold text-ink">
-                        <box.icon className="h-4 w-4 text-accent" aria-hidden="true" />
-                        <span>{box.label}</span>
-                      </div>
-                      <p className="mt-2 text-xs leading-relaxed text-ink-2">
-                        {box.body}
-                      </p>
-                    </motion.div>
-                  ))}
-                </div>
-
-                <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-rule pt-5">
-                  <p className="text-xs font-medium text-muted">
-                    Masih bingung menentukan metode yang cocok dengan datamu?
-                  </p>
-                  <a
-                    href="#layanan"
-                    onClick={() => onJumpToChapter(current.chapterIndex)}
-                    className="btn-primary text-sm"
-                  >
-                    Diskusikan Risetmu
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </a>
-                </div>
-              </motion.div>
-            </AnimatePresence>
+                      Lihat Paket Bab 3
+                    </a>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
           </div>
         </div>
       </div>

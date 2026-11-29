@@ -82,45 +82,45 @@ export default async function OrderSummaryPage({
           </span>
         </div>
 
-        <div className="surface-elevated overflow-hidden border border-rule">
+        <div className="surface-elevated overflow-hidden">
           <div className="bg-ink px-6 py-7 text-center text-paper-2">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[var(--color-peach)] text-[var(--color-peach-ink)]">
-              <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
+            <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-[var(--color-peach)] text-[var(--color-peach-ink)]">
+              <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
             </div>
-            <p className="mt-3 text-xs font-bold text-[var(--color-peach)]">
+            <p className="mt-3 text-xs font-semibold text-[var(--color-peach)]">
               Invoice &amp; Kode Pesanan
             </p>
-            <h1 className="num mx-auto mt-1 font-display text-2xl font-extrabold text-paper-2">
+            <h1 className="num mx-auto mt-1 font-display text-2xl font-semibold text-paper-2">
               {order.orderCode}
             </h1>
             <div className="mt-4 flex flex-wrap justify-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-paper-2/15 px-3 py-1 text-xs font-bold text-paper-2">
+              <span className="inline-flex items-center gap-1.5 rounded-[8px] bg-paper-2/15 px-3 py-1 text-xs font-semibold text-paper-2">
                 Pembayaran: {payMeta.label}
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1 text-xs font-bold text-accent-ink">
+              <span className="inline-flex items-center gap-1.5 rounded-[8px] bg-accent px-3 py-1 text-xs font-semibold text-accent-ink">
                 {statusMeta.label}
               </span>
             </div>
           </div>
 
           <div className="space-y-5 p-6 text-sm">
-            <div className="rounded-[18px] bg-paper-3 p-4 text-ink">
-              <p className="text-xs font-bold text-accent">
+            <div className="border-b border-rule pb-4 text-ink">
+              <p className="text-xs font-semibold text-accent">
                 {order.categoryNameSnapshot}
               </p>
               <div className="mt-1 flex items-baseline justify-between gap-4">
-                <p className="font-display text-lg font-bold text-ink">
+                <p className="font-display text-xl font-semibold text-ink">
                   {order.packageNameSnapshot}
                 </p>
-                <p className="num font-display text-lg font-extrabold text-ink">
+                <p className="num font-display text-xl font-semibold text-ink">
                   {formatRupiah(order.priceSnapshot)}
                 </p>
               </div>
-              <div className="mt-3 flex items-center justify-between border-t border-rule pt-3 text-xs">
+              <div className="mt-3 flex items-center justify-between text-xs">
                 <span className="font-medium text-ink-2">
                   {formatPaymentPlanLabel(order.paymentPlan)}
                 </span>
-                <span className="num font-bold text-accent">
+                <span className="num font-semibold text-accent">
                   Tagihan Awal: {formatRupiah(amountDueNow)}
                 </span>
               </div>

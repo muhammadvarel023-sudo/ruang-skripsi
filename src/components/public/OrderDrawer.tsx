@@ -5,7 +5,6 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   X,
-  ArrowRight,
   CheckCircle2,
   Send,
   MessageCircle,
@@ -99,6 +98,15 @@ export function OrderDrawer({
     }
   }, [selected, settings.qris_image_url]);
 
+  useEffect(() => {
+    if (!selected) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [selected, onClose]);
+
   const totalPrice = selected
     ? selected.pkg.discountPrice && selected.pkg.discountPrice < selected.pkg.price
       ? selected.pkg.discountPrice
@@ -182,9 +190,9 @@ export function OrderDrawer({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.22, ease: APPLE_EASE }}
+            transition={{ duration: 0.2, ease: APPLE_EASE }}
             onClick={onClose}
-            className="fixed inset-0 bg-ink/50 backdrop-blur-[2px]"
+            className="fixed inset-0 bg-ink/55"
           />
 
           <motion.aside
@@ -200,22 +208,25 @@ export function OrderDrawer({
             {/* Header */}
             <div className="flex items-center justify-between bg-ink px-6 py-4 text-paper-2">
               <div>
-                <p className="text-xs font-bold text-[var(--color-peach)]">
+                <p className="text-xs font-semibold text-[var(--color-peach)]">
                   {createdOrder
                     ? "Langkah 2 dari 2: Pembayaran & Konfirmasi"
                     : "Langkah 1 dari 2: Biodata & Skema Bayar"}
                 </p>
-                <h3 id="drawer-package-title" className="mt-0.5 font-display text-lg font-bold text-paper-2">
+                <h3
+                  id="drawer-package-title"
+                  className="mt-0.5 font-display text-lg font-semibold text-paper-2"
+                >
                   {selected.pkg.name}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={onClose}
-                className="flex h-10 w-10 items-center justify-center rounded-[12px] bg-paper-2/10 text-paper-2 transition-colors duration-200 hover:bg-accent active:translate-y-px cursor-pointer"
+                className="flex h-9 w-9 items-center justify-center rounded-[8px] bg-paper-2/10 text-paper-2 transition-colors duration-150 hover:bg-accent active:translate-y-px cursor-pointer"
                 aria-label="Tutup panel"
               >
-                <X className="h-5 w-5" />
+                <X className="h-4 w-4" />
               </button>
             </div>
 
@@ -225,29 +236,29 @@ export function OrderDrawer({
                 {!createdOrder ? (
                   <motion.form
                     key="order-form"
-                    initial={{ opacity: 0, y: 8 }}
+                    initial={{ opacity: 0, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.24, ease: APPLE_EASE }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.22, ease: APPLE_EASE }}
                     onSubmit={handleSubmit}
                     className="space-y-4"
                   >
-                    {/* Package & Total Box */}
-                    <div className="rounded-[18px] bg-paper-3 p-4 text-ink">
+                    {/* Package & Flat Total Summary */}
+                    <div className="border-b border-rule pb-4">
                       <div className="flex items-start justify-between gap-3">
                         <div>
-                          <span className="text-xs font-bold text-accent">
+                          <span className="text-xs font-semibold text-accent">
                             {selected.category.name}
                           </span>
-                          <p className="mt-0.5 font-display text-base font-bold text-ink">
+                          <p className="mt-0.5 font-display text-lg font-semibold text-ink">
                             {selected.pkg.name}
                           </p>
                         </div>
                         <div className="text-right">
-                          <span className="num font-display text-xl font-extrabold text-ink">
+                          <span className="num font-display text-2xl font-semibold text-ink">
                             {formatRupiah(totalPrice)}
                           </span>
-                          <p className="text-xs font-semibold text-accent">
+                          <p className="text-xs font-medium text-muted">
                             Tarif flat Bandung
                           </p>
                         </div>
@@ -258,7 +269,7 @@ export function OrderDrawer({
                     <div>
                       <label
                         htmlFor="order-campus-name"
-                        className="mb-1.5 block text-xs font-bold text-ink"
+                        className="mb-1.5 block text-xs font-semibold text-ink"
                       >
                         Asal Kampus (Bandung) <span className="text-error">*</span>
                       </label>
@@ -267,7 +278,7 @@ export function OrderDrawer({
                         required
                         value={campusName}
                         onChange={(e) => setCampusName(e.target.value)}
-                        className="min-h-[46px] w-full rounded-[14px] border border-rule bg-paper-2 px-3.5 text-sm text-ink focus-visible:outline-2 focus-visible:outline-accent"
+                        className="min-h-[44px] w-full rounded-[8px] border border-rule bg-paper-2 px-3 text-sm text-ink focus-visible:outline-2 focus-visible:outline-accent"
                       >
                         {BANDUNG_CAMPUSES.map((campus) => (
                           <option key={campus} value={campus}>
@@ -282,24 +293,24 @@ export function OrderDrawer({
 
                     {/* Payment Plan Selector */}
                     <div>
-                      <span className="mb-1.5 block text-xs font-bold text-ink">
+                      <span className="mb-1.5 block text-xs font-semibold text-ink">
                         Skema Pembayaran <span className="text-error">*</span>
                       </span>
-                      <div className="grid grid-cols-2 gap-2">
+                      <div className="grid grid-cols-2 gap-2.5">
                         <button
                           type="button"
                           onClick={() => setPaymentPlan("DP_50")}
-                          className={`whitespace-nowrap rounded-[16px] border-2 p-3 text-left transition-colors duration-200 active:translate-y-px cursor-pointer ${
+                          className={`whitespace-nowrap rounded-[10px] border p-3 text-left transition-colors duration-150 active:translate-y-px cursor-pointer ${
                             paymentPlan === "DP_50"
-                              ? "border-accent bg-paper-3 text-ink"
-                              : "border-rule bg-paper-2 text-ink hover:border-accent/50"
+                              ? "border-accent bg-paper-3/65 text-ink"
+                              : "border-rule bg-paper-2 text-ink hover:border-accent/60"
                           }`}
                         >
                           <span className="flex items-center justify-between">
-                            <span className="text-xs font-bold">DP 50% Dulu</span>
+                            <span className="text-xs font-semibold">DP 50% Dulu</span>
                             <Wallet className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
                           </span>
-                          <span className="num mt-1 block font-display text-lg font-extrabold text-accent">
+                          <span className="num mt-1 block font-display text-xl font-semibold text-accent">
                             {formatRupiah(Math.ceil(totalPrice / 2))}
                           </span>
                           <span className="mt-0.5 block text-xs text-muted">
@@ -310,17 +321,17 @@ export function OrderDrawer({
                         <button
                           type="button"
                           onClick={() => setPaymentPlan("FULL")}
-                          className={`whitespace-nowrap rounded-[16px] border-2 p-3 text-left transition-colors duration-200 active:translate-y-px cursor-pointer ${
+                          className={`whitespace-nowrap rounded-[10px] border p-3 text-left transition-colors duration-150 active:translate-y-px cursor-pointer ${
                             paymentPlan === "FULL"
-                              ? "border-accent bg-paper-3 text-ink"
-                              : "border-rule bg-paper-2 text-ink hover:border-accent/50"
+                              ? "border-accent bg-paper-3/65 text-ink"
+                              : "border-rule bg-paper-2 text-ink hover:border-accent/60"
                           }`}
                         >
                           <span className="flex items-center justify-between">
-                            <span className="text-xs font-bold">Bayar Lunas</span>
+                            <span className="text-xs font-semibold">Bayar Lunas</span>
                             <CheckCircle2 className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
                           </span>
-                          <span className="num mt-1 block font-display text-lg font-extrabold text-ink">
+                          <span className="num mt-1 block font-display text-xl font-semibold text-ink">
                             {formatRupiah(totalPrice)}
                           </span>
                           <span className="mt-0.5 block text-xs text-muted">
@@ -333,7 +344,7 @@ export function OrderDrawer({
                     {error && (
                       <div
                         role="alert"
-                        className="rounded-[14px] border border-error bg-error/10 px-4 py-3 text-xs font-bold text-error"
+                        className="rounded-[8px] border border-error bg-error/10 px-4 py-3 text-xs font-semibold text-error"
                       >
                         {error}
                       </div>
@@ -343,7 +354,7 @@ export function OrderDrawer({
                       <div>
                         <label
                           htmlFor="order-student-name"
-                          className="mb-1.5 block text-xs font-bold text-ink"
+                          className="mb-1.5 block text-xs font-semibold text-ink"
                         >
                           Nama Lengkap <span className="text-error">*</span>
                         </label>
@@ -355,13 +366,13 @@ export function OrderDrawer({
                           value={studentName}
                           onChange={(e) => setStudentName(e.target.value)}
                           placeholder="Contoh: Nadia Kartika"
-                          className="min-h-[46px] w-full rounded-[14px] border border-rule bg-paper-2 px-3.5 text-sm text-ink placeholder:text-muted focus-visible:outline-2 focus-visible:outline-accent"
+                          className="min-h-[44px] w-full rounded-[8px] border border-rule bg-paper-2 px-3 text-sm text-ink placeholder:text-muted focus-visible:outline-2 focus-visible:outline-accent"
                         />
                       </div>
                       <div>
                         <label
                           htmlFor="order-major"
-                          className="mb-1.5 block text-xs font-bold text-ink"
+                          className="mb-1.5 block text-xs font-semibold text-ink"
                         >
                           Prodi / Konsentrasi <span className="text-error">*</span>
                         </label>
@@ -372,7 +383,7 @@ export function OrderDrawer({
                           value={major}
                           onChange={(e) => setMajor(e.target.value)}
                           placeholder="Cth: Public Relations / Ilmu Komunikasi"
-                          className="min-h-[46px] w-full rounded-[14px] border border-rule bg-paper-2 px-3.5 text-sm text-ink placeholder:text-muted focus-visible:outline-2 focus-visible:outline-accent"
+                          className="min-h-[44px] w-full rounded-[8px] border border-rule bg-paper-2 px-3 text-sm text-ink placeholder:text-muted focus-visible:outline-2 focus-visible:outline-accent"
                         />
                       </div>
                     </div>
@@ -381,7 +392,7 @@ export function OrderDrawer({
                       <div>
                         <label
                           htmlFor="order-contact"
-                          className="mb-1.5 block text-xs font-bold text-ink"
+                          className="mb-1.5 block text-xs font-semibold text-ink"
                         >
                           Telegram / ID LINE <span className="text-error">*</span>
                         </label>
@@ -392,13 +403,13 @@ export function OrderDrawer({
                           value={contactHandle}
                           onChange={(e) => setContactHandle(e.target.value)}
                           placeholder="Cth: @nadiakartika"
-                          className="min-h-[46px] w-full rounded-[14px] border border-rule bg-paper-2 px-3.5 text-sm text-ink placeholder:text-muted focus-visible:outline-2 focus-visible:outline-accent"
+                          className="min-h-[44px] w-full rounded-[8px] border border-rule bg-paper-2 px-3 text-sm text-ink placeholder:text-muted focus-visible:outline-2 focus-visible:outline-accent"
                         />
                       </div>
                       <div>
                         <label
                           htmlFor="order-research-type"
-                          className="mb-1.5 block text-xs font-bold text-ink"
+                          className="mb-1.5 block text-xs font-semibold text-ink"
                         >
                           Pendekatan Kualitatif
                         </label>
@@ -406,7 +417,7 @@ export function OrderDrawer({
                           id="order-research-type"
                           value={researchType}
                           onChange={(e) => setResearchType(e.target.value)}
-                          className="min-h-[46px] w-full rounded-[14px] border border-rule bg-paper-2 px-3.5 text-sm text-ink focus-visible:outline-2 focus-visible:outline-accent"
+                          className="min-h-[44px] w-full rounded-[8px] border border-rule bg-paper-2 px-3 text-sm text-ink focus-visible:outline-2 focus-visible:outline-accent"
                         >
                           {QUALITATIVE_APPROACHES.map((opt) => (
                             <option key={opt} value={opt}>
@@ -420,7 +431,7 @@ export function OrderDrawer({
                     <div>
                       <label
                         htmlFor="order-topic"
-                        className="mb-1.5 block text-xs font-bold text-ink"
+                        className="mb-1.5 block text-xs font-semibold text-ink"
                       >
                         Topik / Rancangan Judul <span className="text-error">*</span>
                       </label>
@@ -431,14 +442,14 @@ export function OrderDrawer({
                         value={topicOrTitle}
                         onChange={(e) => setTopicOrTitle(e.target.value)}
                         placeholder="Tulis fenomena atau judul sementaramu"
-                        className="min-h-[46px] w-full rounded-[14px] border border-rule bg-paper-2 px-3.5 text-sm text-ink placeholder:text-muted focus-visible:outline-2 focus-visible:outline-accent"
+                        className="min-h-[44px] w-full rounded-[8px] border border-rule bg-paper-2 px-3 text-sm text-ink placeholder:text-muted focus-visible:outline-2 focus-visible:outline-accent"
                       />
                     </div>
 
                     <div>
                       <label
                         htmlFor="order-notes"
-                        className="mb-1.5 block text-xs font-bold text-ink"
+                        className="mb-1.5 block text-xs font-semibold text-ink"
                       >
                         Catatan Tambahan (Opsional)
                       </label>
@@ -447,12 +458,12 @@ export function OrderDrawer({
                         rows={2}
                         value={notes}
                         onChange={(e) => setNotes(e.target.value)}
-                        placeholder="Progres atau revisi singkat dari dosen…"
-                        className="w-full resize-none rounded-[14px] border border-rule bg-paper-2 px-3.5 py-2.5 text-sm text-ink placeholder:text-muted focus-visible:outline-2 focus-visible:outline-accent"
+                        placeholder="Progres atau revisi singkat dari dosen"
+                        className="w-full resize-none rounded-[8px] border border-rule bg-paper-2 px-3 py-2.5 text-sm text-ink placeholder:text-muted focus-visible:outline-2 focus-visible:outline-accent"
                       />
                     </div>
 
-                    <label className="flex items-start gap-2.5 rounded-[14px] border border-rule bg-paper-2 p-3.5 text-xs leading-relaxed text-ink-2 cursor-pointer">
+                    <label className="flex items-start gap-2.5 border-t border-rule pt-4 text-xs leading-relaxed text-ink-2 cursor-pointer">
                       <input
                         type="checkbox"
                         required
@@ -462,11 +473,15 @@ export function OrderDrawer({
                       />
                       <span>
                         Saya memahami bahwa layanan ini adalah{" "}
-                        <strong className="text-ink">pendampingan akademik (bukan joki)</strong>,
-                        keputusan ACC berada di tangan dosen pembimbing, reschedule gratis maks. H-1
-                        (1x), dan pembayaran untuk sesi yang sudah berjalan bersifat{" "}
-                        <strong className="text-ink">non-refundable</strong> (untuk DP 50%, bebas
-                        tidak melanjutkan sesi berikutnya tanpa melunasi sisa).
+                        <strong className="text-ink">
+                          pendampingan akademik (bukan joki)
+                        </strong>
+                        , keputusan ACC berada di tangan dosen pembimbing,
+                        reschedule gratis maks. H-1 (1x), dan pembayaran untuk
+                        sesi yang sudah berjalan bersifat{" "}
+                        <strong className="text-ink">non-refundable</strong>{" "}
+                        (untuk DP 50%, bebas tidak melanjutkan sesi berikutnya
+                        tanpa melunasi sisa).
                       </span>
                     </label>
 
@@ -481,30 +496,27 @@ export function OrderDrawer({
                           <span>Menyiapkan Pembayaran…</span>
                         </>
                       ) : (
-                        <>
-                          <span>Lanjut Pembayaran ({formatRupiah(dueNow)})</span>
-                          <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                        </>
+                        <span>Lanjut Pembayaran ({formatRupiah(dueNow)})</span>
                       )}
                     </button>
                   </motion.form>
                 ) : (
                   <motion.div
                     key="order-success"
-                    initial={{ opacity: 0, y: 10 }}
+                    initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.34, ease: APPLE_EASE }}
+                    transition={{ duration: 0.28, ease: APPLE_EASE }}
                     className="space-y-4"
                   >
-                    <div className="rounded-[20px] bg-ink p-5 text-paper-2">
+                    <div className="rounded-[12px] bg-ink p-5 text-paper-2">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-bold text-[var(--color-peach)]">
+                        <span className="text-xs font-semibold text-[var(--color-peach)]">
                           Kode Pesanan
                         </span>
                         <button
                           type="button"
                           onClick={() => copyText("code", createdOrder.orderCode)}
-                          className="inline-flex items-center gap-1.5 rounded-full bg-paper-2/15 px-3 py-1 text-xs font-bold text-paper-2 transition-colors duration-200 hover:bg-accent active:translate-y-px cursor-pointer"
+                          className="inline-flex items-center gap-1.5 rounded-[8px] bg-paper-2/15 px-3 py-1 text-xs font-semibold text-paper-2 transition-colors duration-150 hover:bg-accent active:translate-y-px cursor-pointer"
                         >
                           <span className="num">{createdOrder.orderCode}</span>
                           {copiedKey === "code" ? (
@@ -520,7 +532,7 @@ export function OrderDrawer({
                           {formatPaymentPlanLabel(createdOrder.paymentPlan)}
                         </p>
                         <div className="mt-1 flex items-center justify-between gap-3">
-                          <span className="num font-display text-2xl font-extrabold text-[var(--color-peach)]">
+                          <span className="num font-display text-2xl font-semibold text-[var(--color-peach)]">
                             {formatRupiah(createdOrder.amountDueNow)}
                           </span>
                           <button
@@ -528,7 +540,7 @@ export function OrderDrawer({
                             onClick={() =>
                               copyText("amount", String(createdOrder.amountDueNow))
                             }
-                            className="inline-flex items-center gap-1 rounded-full bg-paper-2/15 px-3 py-1.5 text-xs font-bold text-paper-2 transition-colors duration-200 hover:bg-accent active:translate-y-px cursor-pointer"
+                            className="inline-flex items-center gap-1 rounded-[8px] bg-paper-2/15 px-3 py-1.5 text-xs font-semibold text-paper-2 transition-colors duration-150 hover:bg-accent active:translate-y-px cursor-pointer"
                           >
                             {copiedKey === "amount" ? (
                               <>
@@ -553,14 +565,14 @@ export function OrderDrawer({
                     </div>
 
                     <div className="surface-card p-4">
-                      <div className="grid grid-cols-2 gap-1.5 rounded-[14px] bg-paper-3 p-1">
+                      <div className="grid grid-cols-2 gap-1.5 border-b border-rule pb-3">
                         <button
                           type="button"
                           onClick={() => setPayMethodTab("QRIS")}
-                          className={`flex min-h-[40px] items-center justify-center gap-1.5 rounded-[10px] text-xs font-bold transition-colors duration-200 cursor-pointer ${
+                          className={`flex min-h-[40px] items-center justify-center gap-1.5 rounded-[8px] text-xs font-semibold transition-colors duration-150 cursor-pointer ${
                             payMethodTab === "QRIS"
                               ? "bg-accent text-accent-ink"
-                              : "text-ink-2 hover:text-ink"
+                              : "bg-paper text-ink-2 hover:text-ink"
                           }`}
                         >
                           <QrCode className="h-3.5 w-3.5" aria-hidden="true" />
@@ -569,10 +581,10 @@ export function OrderDrawer({
                         <button
                           type="button"
                           onClick={() => setPayMethodTab("TRANSFER")}
-                          className={`flex min-h-[40px] items-center justify-center gap-1.5 rounded-[10px] text-xs font-bold transition-colors duration-200 cursor-pointer ${
+                          className={`flex min-h-[40px] items-center justify-center gap-1.5 rounded-[8px] text-xs font-semibold transition-colors duration-150 cursor-pointer ${
                             payMethodTab === "TRANSFER"
                               ? "bg-accent text-accent-ink"
-                              : "text-ink-2 hover:text-ink"
+                              : "bg-paper text-ink-2 hover:text-ink"
                           }`}
                         >
                           <Landmark className="h-3.5 w-3.5" aria-hidden="true" />
@@ -584,7 +596,7 @@ export function OrderDrawer({
                         <div className="mt-4 text-center">
                           {settings.qris_image_url ? (
                             <>
-                              <div className="mx-auto inline-block rounded-[14px] border border-rule bg-paper-2 p-2">
+                              <div className="mx-auto inline-block rounded-[8px] border border-rule bg-paper-2 p-2">
                                 {/* eslint-disable-next-line @next/next/no-img-element */}
                                 <img
                                   src={settings.qris_image_url}
@@ -595,7 +607,7 @@ export function OrderDrawer({
                                 />
                               </div>
                               {settings.qris_merchant_name && (
-                                <p className="mt-2.5 text-xs font-bold text-ink">
+                                <p className="mt-2.5 text-xs font-semibold text-ink">
                                   QRIS resmi a.n.{" "}
                                   <span className="text-accent">
                                     {settings.qris_merchant_name}
@@ -604,24 +616,24 @@ export function OrderDrawer({
                               )}
                             </>
                           ) : (
-                            <div className="rounded-[14px] border border-dashed border-rule bg-paper px-4 py-6 text-xs text-muted">
+                            <div className="rounded-[8px] border border-dashed border-rule bg-paper px-4 py-6 text-xs text-muted">
                               QRIS belum diunggah admin. Pilih tab{" "}
                               <strong>Transfer / E-Wallet</strong> atau konfirmasi via chat.
                             </div>
                           )}
                         </div>
                       ) : (
-                        <div className="mt-4 space-y-2 rounded-[14px] bg-paper p-4 text-xs">
+                        <div className="mt-4 space-y-2.5 text-xs">
                           <div className="flex justify-between gap-3">
                             <span className="text-muted">Bank / E-Wallet</span>
-                            <span className="font-bold text-ink">
+                            <span className="font-semibold text-ink">
                               {settings.bank_name || "Konfirmasi via chat"}
                             </span>
                           </div>
                           <div className="flex items-center justify-between gap-3">
                             <span className="text-muted">No. Rekening</span>
                             <div className="flex items-center gap-1.5">
-                              <span className="num font-bold text-ink">
+                              <span className="num font-semibold text-ink">
                                 {settings.bank_account_number || "-"}
                               </span>
                               {settings.bank_account_number && (
@@ -630,7 +642,7 @@ export function OrderDrawer({
                                   onClick={() =>
                                     copyText("rek", settings.bank_account_number)
                                   }
-                                  className="rounded-lg border border-rule bg-paper-2 px-2 py-0.5 text-xs font-bold text-ink cursor-pointer"
+                                  className="rounded-[6px] border border-rule bg-paper px-2 py-0.5 text-xs font-semibold text-ink cursor-pointer"
                                 >
                                   {copiedKey === "rek" ? "Disalin" : "Salin"}
                                 </button>
@@ -639,7 +651,7 @@ export function OrderDrawer({
                           </div>
                           <div className="flex justify-between gap-3">
                             <span className="text-muted">Atas Nama</span>
-                            <span className="font-bold text-ink">
+                            <span className="font-semibold text-ink">
                               {settings.bank_account_holder || "-"}
                             </span>
                           </div>
@@ -675,7 +687,7 @@ export function OrderDrawer({
                       <button
                         type="button"
                         onClick={() => copyText("msg", formattedMessage)}
-                        className="flex min-h-[44px] w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-[14px] border border-rule bg-paper-2 px-5 py-2.5 text-xs font-bold text-ink transition-colors duration-200 hover:border-accent active:translate-y-px cursor-pointer"
+                        className="btn-quiet w-full justify-center whitespace-nowrap text-xs"
                       >
                         {copiedKey === "msg" ? (
                           <>
@@ -692,7 +704,7 @@ export function OrderDrawer({
 
                       <Link
                         href={`/pesanan/${createdOrder.orderCode}`}
-                        className="flex w-full items-center justify-center gap-1.5 py-2 text-xs font-bold text-accent hover:underline"
+                        className="flex w-full items-center justify-center gap-1.5 py-2 text-xs font-semibold text-accent hover:underline"
                       >
                         <span>Buka Halaman Invoice</span>
                         <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />

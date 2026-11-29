@@ -43,69 +43,53 @@ export function FaqSection() {
       <div className="container">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-paper-3 px-3 py-1 text-xs font-bold text-accent">
-              Pertanyaan Umum
-            </span>
-            <h2 className="mt-3 font-display text-ink">
-              Hal yang sering ditanyakan mahasiswa.
+            <h2 className="font-display text-ink">
+              Pertanyaan yang sering diajukan.
             </h2>
             <p className="mt-3 text-base leading-relaxed text-ink-2">
-              Jawaban jujur seputar cakupan riset, tarif flat, dan ketentuan sesi
-              pendampingan.
+              Jawaban jelas seputar cakupan riset kualitatif, tarif flat, dan
+              ketentuan sesi pendampingan.
             </p>
           </div>
 
-          <div className="space-y-3 lg:col-span-8">
+          <div className="divide-y divide-rule border-y border-rule lg:col-span-8">
             {faqs.map((item, idx) => {
               const isOpen = openIndex === idx;
               return (
-                <div
-                  key={item.q}
-                  className={`rounded-[20px] border transition-colors duration-200 ${isOpen
-                    ? "border-accent bg-paper-2 shadow-[var(--shadow-card)]"
-                    : "border-rule bg-paper-2/80 hover:border-accent/40"
-                    }`}
-                >
+                <div key={item.q}>
                   <button
                     type="button"
                     aria-expanded={isOpen}
                     onClick={() => setOpenIndex(isOpen ? null : idx)}
-                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left sm:px-6 sm:py-5 cursor-pointer"
+                    className="flex w-full items-center justify-between gap-4 py-5 text-left transition-colors duration-150 hover:text-accent cursor-pointer"
                   >
                     <span
-                      className={`font-display text-base font-bold sm:text-lg ${isOpen ? "text-accent" : "text-ink"
-                        }`}
+                      className={`font-display text-lg font-semibold sm:text-xl ${
+                        isOpen ? "text-accent" : "text-ink"
+                      }`}
                     >
                       {item.q}
                     </span>
-                    <span
-                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] transition-colors duration-200 ${isOpen
-                        ? "bg-accent text-accent-ink"
-                        : "bg-paper-3 text-accent"
-                        }`}
-                    >
-                      <ChevronDown
-                        className={`h-4 w-4 transition-transform duration-300 motion-reduce:transition-none ${isOpen ? "rotate-180" : ""
-                          }`}
-                        aria-hidden="true"
-                      />
-                    </span>
+                    <ChevronDown
+                      className={`h-4 w-4 shrink-0 text-accent transition-transform duration-200 motion-reduce:transition-none ${
+                        isOpen ? "rotate-180" : ""
+                      }`}
+                      aria-hidden="true"
+                    />
                   </button>
 
                   <AnimatePresence initial={false}>
                     {isOpen && (
                       <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.28, ease: APPLE_EASE }}
-                        className="overflow-hidden"
+                        initial={{ opacity: 0, y: -4 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -4 }}
+                        transition={{ duration: 0.18, ease: APPLE_EASE }}
+                        className="pb-5 pr-8"
                       >
-                        <div className="border-t border-rule px-5 py-4 sm:px-6">
-                          <p className="max-w-[65ch] text-sm leading-relaxed text-ink-2">
-                            {item.a}
-                          </p>
-                        </div>
+                        <p className="max-w-[66ch] text-sm leading-relaxed text-ink-2">
+                          {item.a}
+                        </p>
                       </motion.div>
                     )}
                   </AnimatePresence>

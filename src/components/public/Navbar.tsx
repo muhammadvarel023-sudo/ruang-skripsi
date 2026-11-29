@@ -27,7 +27,7 @@ export function Navbar({ brandName, onOpenMatcher }: NavbarProps) {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 180,
-    damping: 28,
+    damping: 30,
     restDelta: 0.001,
   });
 
@@ -37,36 +37,45 @@ export function Navbar({ brandName, onOpenMatcher }: NavbarProps) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileOpen]);
+
   return (
     <header
       className={`sticky top-0 z-[300] border-b border-rule transition-colors duration-200 ${
         scrolled ? "bg-paper-2/95 backdrop-blur-md" : "bg-paper-2"
       }`}
     >
-      <div className="container flex h-[72px] items-center justify-between gap-4">
+      <div className="container flex h-[68px] items-center justify-between gap-4">
         <Link
           href="/"
           aria-label={`${brandName} beranda`}
           className="group flex items-center gap-2.5 whitespace-nowrap"
         >
           <BrandLogo
-            size={36}
+            size={32}
             className="transition-transform duration-200 group-hover:scale-105"
           />
-          <span className="font-display text-lg font-extrabold tracking-tight text-ink">
+          <span className="font-display text-xl font-semibold tracking-tight text-ink">
             {brandName}
           </span>
         </Link>
 
         <nav
           aria-label="Navigasi utama"
-          className="hidden items-center gap-6 text-sm font-semibold text-ink-2 lg:flex"
+          className="hidden items-center gap-7 text-sm font-medium text-ink-2 lg:flex"
         >
           {NAV_LINKS.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="whitespace-nowrap py-2 transition-colors duration-200 hover:text-accent"
+              className="whitespace-nowrap py-2 transition-colors duration-150 hover:text-accent"
             >
               {item.label}
             </a>
@@ -77,7 +86,7 @@ export function Navbar({ brandName, onOpenMatcher }: NavbarProps) {
           <button
             type="button"
             onClick={onOpenMatcher}
-            className="btn-primary min-h-[42px] px-4 text-sm"
+            className="btn-primary min-h-[40px] px-4 text-sm"
           >
             Mulai Konsultasi
           </button>
@@ -86,7 +95,7 @@ export function Navbar({ brandName, onOpenMatcher }: NavbarProps) {
         <button
           type="button"
           onClick={() => setMobileOpen((v) => !v)}
-          className="flex h-11 w-11 items-center justify-center rounded-[14px] border border-rule bg-paper-2 text-ink transition-colors duration-200 hover:border-accent hover:text-accent active:translate-y-px lg:hidden cursor-pointer"
+          className="flex h-11 w-11 items-center justify-center rounded-[8px] border border-rule bg-paper-2 text-ink transition-colors duration-150 hover:border-accent hover:text-accent active:translate-y-px lg:hidden cursor-pointer"
           aria-label="Menu navigasi"
           aria-expanded={mobileOpen}
         >
@@ -94,7 +103,7 @@ export function Navbar({ brandName, onOpenMatcher }: NavbarProps) {
         </button>
       </div>
 
-      {/* Subtle scroll progress bar */}
+      {/* GPU-accelerated reading progress rail */}
       <motion.div
         aria-hidden="true"
         style={{ scaleX }}
@@ -105,22 +114,22 @@ export function Navbar({ brandName, onOpenMatcher }: NavbarProps) {
         <motion.div
           initial={{ opacity: 0, y: -6 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ ...APPLE_TRANSITION, duration: 0.22, ease: APPLE_EASE }}
+          transition={{ ...APPLE_TRANSITION, duration: 0.2, ease: APPLE_EASE }}
           className="border-t border-rule bg-paper-2 px-4 py-5 lg:hidden"
         >
-          <div className="grid grid-cols-2 gap-2 text-sm font-semibold text-ink">
+          <div className="grid grid-cols-2 gap-1.5 text-sm font-medium text-ink">
             {NAV_LINKS.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="rounded-[14px] bg-paper px-3.5 py-2.5 transition-colors duration-200 hover:bg-paper-3 hover:text-accent"
+                className="rounded-[8px] px-3 py-2.5 transition-colors duration-150 hover:bg-paper-3 hover:text-accent"
               >
                 {item.label}
               </a>
             ))}
           </div>
-          <div className="mt-4 flex flex-col gap-2.5 border-t border-rule pt-4">
+          <div className="mt-4 flex flex-col gap-2 border-t border-rule pt-4">
             <button
               type="button"
               onClick={() => {

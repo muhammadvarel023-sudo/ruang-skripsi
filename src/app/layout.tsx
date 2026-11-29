@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Plus_Jakarta_Sans, Inter } from "next/font/google";
+import { Newsreader, DM_Sans } from "next/font/google";
 import "./globals.css";
 
-const jakarta = Plus_Jakarta_Sans({
+const newsreader = Newsreader({
   subsets: ["latin"],
-  variable: "--font-jakarta",
-  weight: ["600", "700", "800"],
+  variable: "--font-newsreader",
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
-const inter = Inter({
+const dmSans = DM_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-dm-sans",
   weight: ["400", "500", "600", "700"],
   display: "swap",
 });
@@ -31,12 +31,12 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      className={`${jakarta.variable} ${inter.variable}`}
+      className={`${newsreader.variable} ${dmSans.variable}`}
     >
       <body className="bg-paper text-ink font-body antialiased">
         <a
           href="#main-content"
-          className="fixed left-4 -top-24 z-[500] rounded-[14px] bg-accent px-4 py-2 text-sm font-bold text-accent-ink transition-transform duration-200 focus:top-4"
+          className="fixed left-4 -top-24 z-[500] rounded-[10px] bg-accent px-4 py-2 text-sm font-semibold text-accent-ink transition-transform duration-200 focus:top-4"
         >
           Lewati ke konten utama
         </a>

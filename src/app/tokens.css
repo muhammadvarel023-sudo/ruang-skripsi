@@ -2,46 +2,52 @@
   --text-xs: 0.8125rem;
   --text-sm: 0.875rem;
   --text-md: 1rem;
-  --text-lg: 1.25rem;
-  --text-xl: 1.5625rem;
-  --text-2xl: 1.953rem;
-  --text-3xl: 2.441rem;
-  --text-display-s: clamp(2.125rem, 3.6vw + 0.5rem, 3.25rem);
-  --text-display: clamp(2.35rem, 4.2vw + 0.75rem, 3.85rem);
-  --text-section: clamp(1.875rem, 2.4vw + 0.9rem, 2.75rem);
-  --text-title: clamp(1.1875rem, 0.7vw + 0.875rem, 1.45rem);
-  --text-lead: clamp(1.0625rem, 0.35vw + 0.95rem, 1.25rem);
+  --text-lg: 1.1875rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 1.875rem;
+  --text-3xl: 2.375rem;
+  --text-display-s: clamp(2.125rem, 3.4vw + 0.5rem, 3.125rem);
+  --text-display: clamp(2.4rem, 4.1vw + 0.7rem, 3.75rem);
+  --text-section: clamp(1.85rem, 2.3vw + 0.85rem, 2.65rem);
+  --text-title: clamp(1.1875rem, 0.7vw + 0.875rem, 1.4rem);
+  --text-lead: clamp(1.0625rem, 0.35vw + 0.95rem, 1.2rem);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --color-error: oklch(54% 0.19 25);
-  --color-success: oklch(52% 0.14 152);
-  --color-paper: oklch(98% 0.012 65);
-  --color-paper-2: oklch(99.6% 0.002 280);
-  --color-paper-3: oklch(93.8% 0.032 284);
-  --color-ink: oklch(25.5% 0.055 282);
-  --color-ink-2: oklch(38% 0.045 282);
-  --color-muted: oklch(48% 0.04 285);
-  --color-rule: oklch(91.5% 0.016 290);
-  --color-accent: oklch(50.5% 0.195 275);
-  --color-accent-2: oklch(43.5% 0.19 275);
-  --color-accent-ink: oklch(99% 0.003 280);
-  --color-focus: oklch(50.5% 0.195 275);
-  --color-peach: oklch(71.5% 0.165 26);
-  --color-peach-soft: oklch(94.5% 0.032 28);
-  --color-peach-ink: oklch(25.5% 0.055 282);
-  --color-card: oklch(99.6% 0.002 280);
-  --color-card-ink: oklch(25.5% 0.055 282);
-  --font-display: var(--font-jakarta), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-body: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Editorial Research Studio Palette (WCAG AAA high-contrast ink & botanical pine) */
+  --color-error: oklch(52% 0.19 25);
+  --color-success: oklch(46% 0.13 162);
+  --color-paper: oklch(97.8% 0.005 155);
+  --color-paper-2: oklch(99.8% 0.002 155);
+  --color-paper-3: oklch(94.2% 0.016 158);
+  --color-ink: oklch(21.5% 0.028 164);
+  --color-ink-2: oklch(37% 0.022 164);
+  --color-muted: oklch(48.5% 0.018 162);
+  --color-rule: oklch(88.5% 0.012 158);
+  --color-accent: oklch(40.5% 0.095 164);
+  --color-accent-2: oklch(33.5% 0.088 164);
+  --color-accent-ink: oklch(99% 0.004 155);
+  --color-focus: oklch(40.5% 0.095 164);
+  --color-peach: oklch(85.5% 0.115 84);
+  --color-peach-soft: oklch(94.8% 0.036 86);
+  --color-peach-ink: oklch(24% 0.035 164);
+  --color-card: oklch(99.8% 0.002 155);
+  --color-card-ink: oklch(21.5% 0.028 164);
+
+  --font-display: var(--font-newsreader), "Newsreader", Georgia, Cambria, serif;
+  --font-body: var(--font-dm-sans), "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-outlier: var(--font-display);
-  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
-  --radius-card: 20px;
-  --radius-control: 14px;
+  --font-sans: var(--font-dm-sans), "DM Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* Deliberate tiered radius hierarchy (not one radius on everything) */
+  --radius-card: 12px;
+  --radius-control: 8px;
   --radius-pill: 999px;
-  --shadow-card: 0 12px 32px -12px oklch(25.5% 0.055 282 / 0.1);
-  --shadow-accent: 0 14px 32px -10px oklch(50.5% 0.195 275 / 0.25);
-  --tracking-display: -0.025em;
+
+  --shadow-card: 0 18px 40px -24px oklch(21.5% 0.028 164 / 0.16);
+  --shadow-accent: 0 14px 28px -16px oklch(40.5% 0.095 164 / 0.28);
+  --tracking-display: -0.024em;
 }
 :root {
   color-scheme: light;
@@ -55,10 +61,10 @@
   --space-2xl: 64px;
   --space-3xl: 96px;
   --space-4xl: 144px;
-  --dur-micro: 140ms;
+  --dur-micro: 150ms;
   --dur-short: 240ms;
   --dur-long: 420ms;
-  --container: 1280px;
+  --container: 1240px;
   --gutter: 48px;
   --gap-columns: 28px;
   --section-gap-s: 88px;
@@ -74,7 +80,22 @@
   --z-tooltip: 600;
   --rule-hair: 1px;
   --rule-bar: 2px;
-  --display-weight: 800;
+  --display-weight: 500;
 }
-@media (max-width: 60rem) { :root { --gutter: 24px; --section-gap-s: 64px; --section-gap: 80px; --section-gap-l: 96px; } }
-@media (max-width: 40rem) { :root { --gutter: 16px; --section-gap-s: 52px; --section-gap: 64px; --section-gap-l: 80px; --gap-columns: 16px; } }
+@media (max-width: 60rem) {
+  :root {
+    --gutter: 24px;
+    --section-gap-s: 64px;
+    --section-gap: 80px;
+    --section-gap-l: 96px;
+  }
+}
+@media (max-width: 40rem) {
+  :root {
+    --gutter: 16px;
+    --section-gap-s: 52px;
+    --section-gap: 64px;
+    --section-gap-l: 80px;
+    --gap-columns: 16px;
+  }
+}

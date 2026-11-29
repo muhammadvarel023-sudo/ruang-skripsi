@@ -5,10 +5,10 @@ body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-
 ::selection { background: color-mix(in oklab, var(--color-accent) 18%, transparent); color: var(--color-ink); }
 :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
-h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight, 800); font-synthesis: none; letter-spacing: var(--tracking-display); line-height: 1.1; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
-h1 { max-width: 18ch; font-size: var(--text-display); }
-h2 { max-width: 28ch; font-size: var(--text-section); line-height: 1.15; }
-h3 { max-width: 36ch; font-size: var(--text-title); line-height: 1.25; }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight, 500); font-synthesis: none; letter-spacing: var(--tracking-display); line-height: 1.08; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+h1 { max-width: 17ch; font-size: var(--text-display); }
+h2 { max-width: 26ch; font-size: var(--text-section); line-height: 1.14; }
+h3 { max-width: 36ch; font-size: var(--text-title); line-height: 1.24; }
 .lead { font-size: var(--text-lead); line-height: 1.55; max-width: 52ch; }
 p { margin: 0; text-wrap: pretty; }
 p:not([class]) { max-width: 65ch; }

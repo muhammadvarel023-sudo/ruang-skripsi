@@ -2,18 +2,10 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  ArrowRight,
-  CheckCircle2,
-  Compass,
-  FileSearch,
-  GitBranch,
-  Lightbulb,
-  Sparkles,
-} from "lucide-react";
+import { Check } from "lucide-react";
 import type { CategoryDTO } from "@/lib/types";
 import { formatRupiah } from "@/lib/format";
-import { APPLE_BUBBLE_SPRING, APPLE_EASE, APPLE_SPRING } from "@/lib/motion";
+import { APPLE_EASE, APPLE_SPRING } from "@/lib/motion";
 
 interface HeroProps {
   categories: CategoryDTO[];
@@ -21,33 +13,56 @@ interface HeroProps {
   onSelectChapterFromHero: (chapterIndex: number) => void;
 }
 
-const WORKSPACE_STEPS = [
+const DRAFT_EXAMPLES = [
   {
-    id: "ide",
-    label: "Ide Awal",
-    icon: Lightbulb,
+    id: "bab-1",
+    tabLabel: "Bab 1: Fenomena",
     chapterIndex: 0,
-    before: "Topik masih lebar & bingung mulai dari mana",
-    after: "2 opsi judul kualitatif + rumusan masalah tajam",
-    tags: ["Fenomena Komunikasi", "Mini Outline 1 Halaman"],
+    context: "Contoh kasus Public Relations",
+    draftBefore: "Strategi Public Relations brand lokal di media sosial.",
+    draftAfter:
+      "Strategi komunikasi krisis Public Relations brand lokal menghadapi boikot di TikTok melalui pendekatan studi kasus.",
+    mentorNote:
+      "Topik awal terlalu luas. Kita kerucutkan ke satu kasus krisis nyata agar rumusan masalah dan batasan riset langsung tajam saat pengajuan ACC.",
+    deliverables: [
+      "2 opsi judul kualitatif siap ajukan",
+      "Rumusan masalah terfokus",
+      "Mini outline 1 halaman",
+    ],
   },
   {
-    id: "teori",
-    label: "Teori & Gap",
-    icon: FileSearch,
+    id: "bab-2",
+    tabLabel: "Bab 2: Teori & Gap",
     chapterIndex: 1,
-    before: "Teori terasa numpuk dan belum nyambung",
-    after: "Matriks riset terdahulu + bagan kerangka konsep",
-    tags: ["Grand Theory", "Research Gap Jelas"],
+    context: "Pemetaan literatur komunikasi",
+    draftBefore:
+      "Menggunakan teori komunikasi organisasi dengan ringkasan jurnal yang berdiri sendiri.",
+    draftAfter:
+      "Memetakan Situational Crisis Communication Theory (SCCT) bersama matriks 5 jurnal terbaru untuk menunjukkan celah penelitian.",
+    mentorNote:
+      "Tinjauan pustaka bukan sekadar menumpuk definisi. Kita sambungkan grand theory, riset terdahulu, dan alur kerangka pemikiran secara runtut.",
+    deliverables: [
+      "Matriks riset terdahulu",
+      "Identifikasi research gap jelas",
+      "Bagan kerangka pemikiran",
+    ],
   },
   {
-    id: "metode",
-    label: "Desain Riset",
-    icon: GitBranch,
+    id: "bab-3",
+    tabLabel: "Bab 3: Metode",
     chapterIndex: 2,
-    before: "Ragu memilih studi kasus, fenomenologi, atau semiotika",
-    after: "Desain metodologi + kisi wawancara + triangulasi",
-    tags: ["Unit Analisis", "Teknik Keabsahan Data"],
+    context: "Rancangan desain kualitatif",
+    draftBefore:
+      "Penelitian deskriptif kualitatif dengan wawancara beberapa narasumber.",
+    draftAfter:
+      "Studi kasus konstruktivis dengan kriteria informan kunci (PR Manager dan publik terdampak), kisi wawancara, serta triangulasi sumber.",
+    mentorNote:
+      "Paradigma, tradisi kualitatif, unit analisis, dan teknik keabsahan data harus saling mengunci dengan rumusan masalah di Bab 1.",
+    deliverables: [
+      "Kisi panduan wawancara",
+      "Kriteria informan & unit analisis",
+      "Strategi triangulasi data",
+    ],
   },
 ];
 
@@ -57,8 +72,8 @@ export function Hero({
   onSelectChapterFromHero,
 }: HeroProps) {
   const [stepIdx, setStepIdx] = useState(0);
-  const currentStep = WORKSPACE_STEPS[stepIdx];
-  const currentCat = categories[currentStep.chapterIndex] ?? categories[0];
+  const current = DRAFT_EXAMPLES[stepIdx];
+  const currentCat = categories[current.chapterIndex] ?? categories[0];
 
   const lowestPrice = currentCat?.packages.length
     ? Math.min(
@@ -73,166 +88,170 @@ export function Hero({
   return (
     <section className="relative overflow-x-clip bg-paper pb-14 pt-10 sm:pb-20 sm:pt-14 lg:pb-24 lg:pt-16">
       <div className="container">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left emotional & conversion-focused hero copy */}
-          <motion.div
-            initial={false}
-            animate={{ y: 0 }}
-            transition={{ duration: 0.5, ease: APPLE_EASE }}
-            className="lg:col-span-6"
-          >
-            <div className="inline-flex items-center gap-2 rounded-full bg-[var(--color-peach-soft)] px-3.5 py-1.5 text-xs font-bold text-ink">
-              <span className="h-2 w-2 rounded-full bg-[var(--color-peach)]" aria-hidden="true" />
-              <span>Mentoring 1-on-1 Ilmu Komunikasi Kualitatif (Fokus PR &amp; Sekitarnya)</span>
-            </div>
-
-            <h1 className="mt-5 font-display text-ink">
-              Skripsi Nggak Harus Kamu Hadapi Sendirian.
+        <div className="grid items-start gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+          {/* Left editorial headline & direct actions */}
+          <div className="lg:col-span-5">
+            <h1 className="font-display text-ink">
+              Skripsi nggak harus kamu hadapi sendirian.
             </h1>
 
             <p className="lead mt-5 text-ink-2">
-              Temukan arah penelitian kualitatifmu melalui diskusi, brainstorming, dan
-              pendampingan 1-on-1. Layanan ini berfokus pada jurusan Public Relations,
-              namun tetap terbuka untuk seluruh peminatan Ilmu Komunikasi.
+              Pendampingan 1-on-1 skripsi kualitatif Public Relations dan
+              seluruh peminatan Ilmu Komunikasi.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
-              <button
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <motion.button
                 type="button"
                 onClick={onOpenMatcher}
-                className="btn-primary px-6 text-sm shadow-[var(--shadow-accent)]"
+                whileTap={{ scale: 0.985 }}
+                transition={APPLE_SPRING}
+                className="btn-primary px-6"
               >
-                <Compass className="h-4 w-4" aria-hidden="true" />
-                Mulai Konsultasi
-              </button>
+                Bantu Pilih Paket
+              </motion.button>
 
-              <a href="#layanan" className="btn-quiet px-5 text-sm">
-                Lihat Paket Pendampingan
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <a href="#layanan" className="btn-quiet px-5">
+                Lihat Daftar Harga
               </a>
             </div>
 
-            <p className="mt-5 text-xs font-medium text-muted">
-              Pendampingan akademik modular per bab (bukan jasa joki skripsi). Tersedia
-              skema DP 50% untuk mengunci jadwal sesi pertama.
+            <p className="mt-5 text-xs leading-relaxed text-muted">
+              Pendampingan akademik modular per bab, bukan jasa joki. Tarif flat untuk
+              seluruh kampus di Bandung dengan opsi DP 50%.
             </p>
-          </motion.div>
+          </div>
 
-          {/* Right Interactive Idea-to-Research Workspace Card */}
-          <div className="lg:col-span-6">
+          {/* Right Signature Moment: Interactive Thesis Draft Annotator */}
+          <div className="lg:col-span-7">
             <div
-              className="surface-elevated border border-rule p-5 sm:p-6"
-              aria-label="Simulasi transformasi ide menjadi riset terstruktur"
+              className="surface-elevated overflow-hidden"
+              aria-label="Contoh lembar bedah draft skripsi kualitatif"
             >
-              {/* Workspace Top Bar */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-rule pb-4">
-                <div className="flex items-center gap-2">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-paper-3 text-accent">
-                    <Sparkles className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                  <div>
-                    <p className="font-display text-sm font-bold text-ink">
-                      Peta Ide ke Riset Terarah
-                    </p>
-                    <p className="text-xs text-muted">
-                      Pilih tahap yang sedang bikin kamu bingung
-                    </p>
-                  </div>
+              {/* Manuscript Header + Tab Rail */}
+              <div className="flex flex-col justify-between gap-3 border-b border-rule bg-paper-3/65 px-5 pt-4 sm:flex-row sm:items-end sm:px-6">
+                <div className="pb-3">
+                  <p className="text-xs font-semibold text-muted">
+                    Lembar bedah draft 1-on-1
+                  </p>
+                  <p className="mt-0.5 text-sm font-semibold text-ink">
+                    Lihat bagaimana draft mentah dipertajam saat sesi
+                  </p>
                 </div>
 
-                <span className="rounded-full bg-[var(--color-peach)] px-3 py-1 text-xs font-bold text-[var(--color-peach-ink)]">
-                  {currentCat?.shortLabel ?? "Bab 1"}
-                </span>
-              </div>
-
-              {/* Interactive Stage Switcher */}
-              <div
-                role="tablist"
-                aria-label="Tahap pendampingan riset"
-                className="mt-4 grid grid-cols-3 gap-2 rounded-[16px] bg-paper-3 p-1.5"
-              >
-                {WORKSPACE_STEPS.map((item, idx) => {
-                  const active = idx === stepIdx;
-                  const Icon = item.icon;
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={active}
-                      onClick={() => setStepIdx(idx)}
-                      className={`relative flex items-center justify-center gap-1.5 rounded-[12px] px-2.5 py-2.5 text-xs font-bold transition-colors duration-200 cursor-pointer ${
-                        active ? "text-accent-ink" : "text-ink-2 hover:text-ink"
-                      }`}
-                    >
-                      {active && (
-                        <motion.span
-                          layoutId="heroWorkspaceTab"
-                          transition={APPLE_SPRING}
-                          className="absolute inset-0 rounded-[12px] bg-accent"
-                        />
-                      )}
-                      <Icon className="relative z-10 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                      <span className="relative z-10 whitespace-nowrap">{item.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Interactive Transformation View */}
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={currentStep.id}
-                  initial={{ opacity: 0, y: 8, scale: 0.985 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: -6, scale: 0.99 }}
-                  transition={{ duration: 0.26, ease: APPLE_EASE }}
-                  className="mt-4 space-y-3"
+                <div
+                  role="tablist"
+                  aria-label="Tahap contoh bedah draft"
+                  className="flex gap-1"
                 >
-                  <div className="rounded-[16px] bg-paper p-4">
-                    <p className="text-xs font-semibold text-muted">Titik Awal</p>
-                    <p className="mt-1 text-sm font-medium text-ink-2">
-                      {currentStep.before}
-                    </p>
-                  </div>
-
-                  <div className="rounded-[16px] bg-paper-3 p-4">
-                    <p className="text-xs font-bold text-accent">
-                      Hasil Diskusi 1-on-1
-                    </p>
-                    <p className="mt-1 font-display text-base font-bold text-ink">
-                      {currentStep.after}
-                    </p>
-                    <div className="mt-3 flex flex-wrap gap-2">
-                      {currentStep.tags.map((tag, idx) => (
-                        <motion.span
-                          key={tag}
-                          initial={{ opacity: 0, scale: 0.92 }}
-                          animate={{ opacity: 1, scale: 1 }}
-                          transition={{ ...APPLE_BUBBLE_SPRING, delay: idx * 0.05 }}
-                          className="inline-flex items-center gap-1.5 rounded-full bg-paper-2 px-3 py-1 text-xs font-semibold text-ink"
-                        >
-                          <CheckCircle2
-                            className="h-3.5 w-3.5 text-accent"
-                            aria-hidden="true"
+                  {DRAFT_EXAMPLES.map((item, idx) => {
+                    const active = idx === stepIdx;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={active}
+                        onClick={() => setStepIdx(idx)}
+                        className={`relative whitespace-nowrap px-3 py-2.5 text-xs font-semibold transition-colors duration-150 cursor-pointer ${
+                          active
+                            ? "text-accent"
+                            : "text-ink-2 hover:text-ink"
+                        }`}
+                      >
+                        <span className="relative z-10">{item.tabLabel}</span>
+                        {active && (
+                          <motion.span
+                            layoutId="heroManuscriptTab"
+                            transition={APPLE_SPRING}
+                            className="absolute inset-x-0 bottom-0 h-[2px] bg-accent"
                           />
-                          {tag}
-                        </motion.span>
-                      ))}
-                    </div>
-                  </div>
-                </motion.div>
-              </AnimatePresence>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
 
-              {/* Quick Price Strip inside Workspace */}
-              <div className="mt-4 flex flex-col justify-between gap-3 border-t border-rule pt-4 sm:flex-row sm:items-center">
+              {/* Animated Revision Sheet */}
+              <div className="px-5 py-5 sm:px-6 sm:py-6">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={current.id}
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    transition={{ duration: 0.22, ease: APPLE_EASE }}
+                    className="space-y-5"
+                  >
+                    {/* Before vs After Manuscript Comparison */}
+                    <div className="grid gap-5 border-b border-rule pb-5 sm:grid-cols-12">
+                      <div className="sm:col-span-5">
+                        <p className="text-xs font-semibold text-muted">
+                          Draft awal mahasiswa
+                        </p>
+                        <p className="mt-1.5 text-sm leading-relaxed text-ink-2 line-through decoration-muted/60">
+                          &ldquo;{current.draftBefore}&rdquo;
+                        </p>
+                      </div>
+
+                      <div className="border-t border-rule pt-4 sm:col-span-7 sm:border-l sm:border-t-0 sm:pl-5 sm:pt-0">
+                        <p className="text-xs font-semibold text-accent">
+                          Arah setelah diskusi ({current.context})
+                        </p>
+                        <p className="mt-1.5 font-display text-lg font-medium leading-snug text-ink">
+                          <span className="highlighter-mark">
+                            &ldquo;{current.draftAfter}&rdquo;
+                          </span>
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Mentor Margin Note + Deliverables */}
+                    <div className="grid gap-5 sm:grid-cols-12">
+                      <div className="border-l-2 border-accent pl-3.5 sm:col-span-7">
+                        <p className="text-xs font-semibold text-ink">
+                          Catatan diskusi mentor
+                        </p>
+                        <p className="mt-1 text-xs leading-relaxed text-ink-2">
+                          {current.mentorNote}
+                        </p>
+                      </div>
+
+                      <div className="sm:col-span-5">
+                        <p className="text-xs font-semibold text-muted">
+                          Output yang dibawa pulang
+                        </p>
+                        <ul className="mt-2 space-y-1.5">
+                          {current.deliverables.map((item) => (
+                            <li
+                              key={item}
+                              className="flex items-start gap-2 text-xs font-medium text-ink"
+                            >
+                              <Check
+                                className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent"
+                                strokeWidth={2.4}
+                                aria-hidden="true"
+                              />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+
+              {/* Footer Strip: Flat Rate + Jump to Chapter */}
+              <div className="flex flex-col justify-between gap-3 border-t border-rule bg-paper px-5 py-4 sm:flex-row sm:items-center sm:px-6">
                 <div>
-                  <p className="text-xs font-semibold text-muted">
-                    Tarif flat seluruh kampus Bandung • Khusus kualitatif
+                  <p className="text-xs text-muted">
+                    {currentCat?.shortLabel ?? "Bab 1"} tarif flat kampus Bandung
                   </p>
-                  <p className="mt-0.5 text-xs text-muted">
+                  <p className="mt-0.5 text-sm text-ink-2">
                     Mulai dari{" "}
-                    <strong className="num font-display text-base text-ink">
+                    <strong className="num font-display text-xl font-semibold text-ink">
                       {formatRupiah(lowestPrice)}
                     </strong>
                   </p>
@@ -240,11 +259,10 @@ export function Hero({
 
                 <a
                   href="#layanan"
-                  onClick={() => onSelectChapterFromHero(currentStep.chapterIndex)}
-                  className="btn-ink min-h-[44px] px-4 text-xs"
+                  onClick={() => onSelectChapterFromHero(current.chapterIndex)}
+                  className="btn-ink min-h-[42px] px-4 text-xs"
                 >
                   Lihat Paket {currentCat?.shortLabel ?? "Bab"}
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               </div>
             </div>
