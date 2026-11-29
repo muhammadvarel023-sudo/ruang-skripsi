@@ -95,7 +95,7 @@ async function main() {
         ]),
         price: 139000,
         discountPrice: null,
-        durationLabel: "1x Sesi Diskusi (60–90 Menit)",
+        durationLabel: "1x Sesi Diskusi (60-90 Menit)",
         isFeatured: false,
         isActive: true,
         sortOrder: 1,
@@ -252,57 +252,75 @@ async function main() {
     for (const pkg of packagesData) {
       await prisma.package.create({ data: pkg });
     }
-  } else {
-    // Update untouched seeded descriptions that still contain em-dashes
-    const categoryDescriptionUpdates: Record<string, { old: string; clean: string }> = {
-      "bab-1-pendahuluan": {
-        old: "Fondasi penelitian kualitatif Ilmu Komunikasi—mulai dari mematangkan fenomena komunikasi, menyiapkan 2 opsi judul & rumusan masalah, hingga menyusun Bab 1 utuh.",
-        clean:
-          "Fondasi penelitian kualitatif Ilmu Komunikasi, mulai dari mematangkan fenomena komunikasi, menyiapkan 2 opsi judul & rumusan masalah, hingga menyusun Bab 1 utuh.",
-      },
-      "bab-3-metodologi-penelitian": {
-        old: "Merancang dan mengevaluasi metodologi penelitian kualitatif komunikasi—mulai dari paradigma, tradisi (studi kasus, fenomenologi, semiotika, wacana, etnografi), informan, hingga keabsahan data.",
-        clean:
-          "Merancang dan mengevaluasi metodologi penelitian kualitatif komunikasi, mulai dari paradigma, tradisi (studi kasus, fenomenologi, semiotika, wacana, etnografi), informan, hingga keabsahan data.",
-      },
-    };
+  }
 
-    for (const [slug, texts] of Object.entries(categoryDescriptionUpdates)) {
-      await prisma.category.updateMany({
-        where: { slug, description: texts.old },
-        data: { description: texts.clean },
+  // Clean any legacy em-dash (\u2014) remaining in existing database rows
+  const cleanCategoryDescriptions: Record<string, string> = {
+    "bab-1-pendahuluan":
+      "Fondasi penelitian kualitatif Ilmu Komunikasi, mulai dari mematangkan fenomena komunikasi, menyiapkan 2 opsi judul & rumusan masalah, hingga menyusun Bab 1 utuh.",
+    "bab-3-metodologi-penelitian":
+      "Merancang dan mengevaluasi metodologi penelitian kualitatif komunikasi, mulai dari paradigma, tradisi (studi kasus, fenomenologi, semiotika, wacana, etnografi), informan, hingga keabsahan data.",
+  };
+
+  const allCategories = await prisma.category.findMany();
+  for (const cat of allCategories) {
+    if (cat.description.includes("\u2014")) {
+      await prisma.category.update({
+        where: { id: cat.id },
+        data: {
+          description:
+            cleanCategoryDescriptions[cat.slug] ??
+            cat.description.replace(/\s*\u2014\s*/g, ", "),
+        },
       });
     }
+  }
 
-    const packageDescriptionUpdates: Record<string, { old: string; clean: string }> = {
-      "bab-1-pendahuluan-terstruktur": {
-        old: "Pendampingan menyeluruh menyusun alur logika Bab 1—dari latar belakang & arah data pendukung, fokus masalah, tujuan, hingga manfaat penelitian—sampai draft solid.",
-        clean:
-          "Pendampingan menyeluruh menyusun alur logika Bab 1, dari latar belakang dan arah data pendukung, fokus masalah, tujuan, hingga manfaat penelitian sampai draft solid.",
-      },
-      "bab-2-comprehensive-literature-research": {
-        old: "Pendampingan paling komprehensif untuk membangun Bab 2 dari nol—mulai dari pemetaan konsep komunikasi, pemilihan teori, literatur jurnal, hingga kerangka penelitian.",
-        clean:
-          "Pendampingan paling komprehensif untuk membangun Bab 2 dari nol, mulai dari pemetaan konsep komunikasi, pemilihan teori, literatur jurnal, hingga kerangka penelitian.",
-      },
-      "bab-3-methodology-review": {
-        old: "Evaluasi menyeluruh terhadap rancangan metodologi kualitatifmu—memastikan paradigma, tradisi, teknik pengumpulan, dan keabsahan data selaras dengan rumusan masalah.",
-        clean:
-          "Evaluasi menyeluruh terhadap rancangan metodologi kualitatifmu untuk memastikan paradigma, tradisi, teknik pengumpulan, dan keabsahan data selaras dengan rumusan masalah.",
-      },
-      "bab-3-methodology-development": {
-        old: "Pendampingan merancang Bab 3 kualitatif dari awal—menentukan paradigma, jenis metode kualitatif, kriteria informan/unit analisis, hingga alur analisis data.",
-        clean:
-          "Pendampingan merancang Bab 3 kualitatif dari awal, mulai dari menentukan paradigma, jenis metode kualitatif, kriteria informan/unit analisis, hingga alur analisis data.",
-      },
-    };
+  const cleanPackageDescriptions: Record<string, string> = {
+    "bab-1-pendahuluan-terstruktur":
+      "Pendampingan menyeluruh menyusun alur logika Bab 1, dari latar belakang dan arah data pendukung, fokus masalah, tujuan, hingga manfaat penelitian sampai draft solid.",
+    "bab-2-comprehensive-literature-research":
+      "Pendampingan paling komprehensif untuk membangun Bab 2 dari nol, mulai dari pemetaan konsep komunikasi, pemilihan teori, literatur jurnal, hingga kerangka penelitian.",
+    "bab-3-methodology-review":
+      "Evaluasi menyeluruh terhadap rancangan metodologi kualitatifmu untuk memastikan paradigma, tradisi, teknik pengumpulan, dan keabsahan data selaras dengan rumusan masalah.",
+    "bab-3-methodology-development":
+      "Pendampingan merancang Bab 3 kualitatif dari awal, mulai dari menentukan paradigma, jenis metode kualitatif, kriteria informan/unit analisis, hingga alur analisis data.",
+  };
 
-    for (const [slug, texts] of Object.entries(packageDescriptionUpdates)) {
-      await prisma.package.updateMany({
-        where: { slug, shortDescription: texts.old },
-        data: { shortDescription: texts.clean },
+  const allPackages = await prisma.package.findMany();
+  for (const pkg of allPackages) {
+    const hasDash =
+      pkg.shortDescription.includes("\u2014") ||
+      pkg.studentCondition.includes("\u2014") ||
+      pkg.outputs.includes("\u2014");
+    if (hasDash) {
+      await prisma.package.update({
+        where: { id: pkg.id },
+        data: {
+          shortDescription: pkg.shortDescription.includes("\u2014")
+            ? (cleanPackageDescriptions[pkg.slug] ??
+              pkg.shortDescription.replace(/\s*\u2014\s*/g, ", "))
+            : pkg.shortDescription,
+          studentCondition: pkg.studentCondition.replace(/\s*\u2014\s*/g, ", "),
+          outputs: pkg.outputs.replace(/\s*\u2014\s*/g, ", "),
+        },
       });
     }
+  }
+
+  const waSetting = await prisma.setting.findUnique({
+    where: { key: "wa_template" },
+  });
+  if (waSetting && waSetting.value.includes("\u2014")) {
+    await prisma.setting.update({
+      where: { key: "wa_template" },
+      data: {
+        value: waSetting.value
+          .replace("Komunikasi \u2014 Kualitatif", "Komunikasi Kualitatif")
+          .replace("{{categoryName}} \u2014 {{packageName}}", "{{categoryName}} ({{packageName}})")
+          .replace(/\s*\u2014\s*/g, ", "),
+      },
+    });
   }
 
   console.log("Seed TelisikRiset selesai!");

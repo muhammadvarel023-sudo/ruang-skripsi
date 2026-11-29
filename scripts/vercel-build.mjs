@@ -8,7 +8,7 @@ function run(cmd) {
 run("npx prisma generate");
 
 if (process.env.DATABASE_URL) {
-  console.log("\nDATABASE_URL terdeteksi — sinkronisasi tabel & seed awal...");
+  console.log("\nDATABASE_URL terdeteksi - sinkronisasi tabel & seed awal...");
   run("npx prisma db push --skip-generate");
   run("npx tsx prisma/seed.ts");
 } else {

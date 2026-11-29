@@ -2,6 +2,13 @@ import { prisma } from "@/lib/prisma";
 import { parseOutputs } from "@/lib/format";
 import type { CategoryDTO, SiteSettings } from "@/lib/types";
 
+function cleanEmDash(text: string): string {
+  return text
+    .replace(/\s*\u2014\s*/g, ", ")
+    .replace(/,\s*,/g, ",")
+    .trim();
+}
+
 export async function getPublicCatalog(): Promise<CategoryDTO[]> {
   const categories = await prisma.category.findMany({
     where: { isActive: true },
@@ -16,24 +23,24 @@ export async function getPublicCatalog(): Promise<CategoryDTO[]> {
 
   return categories.map((cat) => ({
     id: cat.id,
-    name: cat.name,
-    shortLabel: cat.shortLabel,
+    name: cleanEmDash(cat.name),
+    shortLabel: cleanEmDash(cat.shortLabel),
     slug: cat.slug,
-    description: cat.description,
+    description: cleanEmDash(cat.description),
     sortOrder: cat.sortOrder,
     isActive: cat.isActive,
     packages: cat.packages.map((pkg) => ({
       id: pkg.id,
       categoryId: pkg.categoryId,
-      name: pkg.name,
+      name: cleanEmDash(pkg.name),
       slug: pkg.slug,
-      badge: pkg.badge,
-      shortDescription: pkg.shortDescription,
-      studentCondition: pkg.studentCondition,
-      outputs: parseOutputs(pkg.outputs),
+      badge: pkg.badge ? cleanEmDash(pkg.badge) : null,
+      shortDescription: cleanEmDash(pkg.shortDescription),
+      studentCondition: cleanEmDash(pkg.studentCondition),
+      outputs: parseOutputs(pkg.outputs).map(cleanEmDash),
       price: pkg.price,
       discountPrice: pkg.discountPrice,
-      durationLabel: pkg.durationLabel,
+      durationLabel: pkg.durationLabel ? cleanEmDash(pkg.durationLabel) : null,
       isFeatured: pkg.isFeatured,
       isActive: pkg.isActive,
       sortOrder: pkg.sortOrder,
@@ -59,8 +66,9 @@ export async function getSiteSettings(): Promise<SiteSettings> {
     bank_account_number: map.bank_account_number || "",
     bank_account_holder: map.bank_account_holder || "",
     google_sheet_webhook_url: map.google_sheet_webhook_url || "",
-    wa_template:
+    wa_template: cleanEmDash(
       map.wa_template ||
-      "Halo Admin TelisikRiset, saya ingin konfirmasi & kirim bukti pembayaran:\nKode: {{orderCode}}\nNama: {{studentName}}\nAsal Kampus: {{campusName}}\nProdi/Konsentrasi: {{major}}\nPaket: {{packageName}}\nSkema Bayar: {{paymentPlan}} ({{amountDueNow}})",
+        "Halo Admin TelisikRiset, saya ingin konfirmasi & kirim bukti pembayaran:\nKode: {{orderCode}}\nNama: {{studentName}}\nAsal Kampus: {{campusName}}\nProdi/Konsentrasi: {{major}}\nPaket: {{packageName}}\nSkema Bayar: {{paymentPlan}} ({{amountDueNow}})"
+    ),
   };
 }
